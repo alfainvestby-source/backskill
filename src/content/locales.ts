@@ -30,6 +30,7 @@ export function localizeText(text: string, locale: LocaleConfig): string {
 /** UI strings for chrome (header, footer, forms). Content strings live in pages/. */
 export const UI: Record<'en' | 'de' | 'sv', Record<string, string>> = {
   en: {
+    search: 'Search roles, countries, costs…', clear: 'Clear', noResults: 'No results. Try “nurse”, “visa” or “cost”.', faqTag: 'FAQ', prev: 'Previous', next: 'Next', chatOpen: 'Open chat', chatClose: 'Close chat', online: 'Online', close: 'Close', megaAll: 'See all',
     skip: 'Skip to content', menu: 'Menu', market: 'Market & language', candidates: 'For candidates', book: 'Book a call',
     home: 'Home', notFound: 'Page not found', notFoundBody: 'This page does not exist in this market, or it has moved.', backHome: 'Go to the home page',
     onlyEn: 'This page is available in English.', footerTag: 'The skill that backs your operation.',
@@ -41,6 +42,7 @@ export const UI: Record<'en' | 'de' | 'sv', Record<string, string>> = {
     calcNote: 'Illustration only. Replace the defaults with your own figures; the fee default is an assumption until BackSkill confirms its price list.',
   },
   de: {
+    search: 'Berufe, Länder, Kosten suchen…', clear: 'Löschen', noResults: 'Keine Treffer. Versuchen Sie „Pflege“, „Visum“ oder „Kosten“.', faqTag: 'FAQ', prev: 'Zurück', next: 'Weiter', chatOpen: 'Chat öffnen', chatClose: 'Chat schließen', online: 'Online', close: 'Schließen', megaAll: 'Alle ansehen',
     skip: 'Zum Inhalt springen', menu: 'Menü', market: 'Markt & Sprache', candidates: 'Für Fachkräfte', book: 'Gespräch buchen',
     home: 'Start', notFound: 'Seite nicht gefunden', notFoundBody: 'Diese Seite gibt es in diesem Markt nicht oder sie ist umgezogen.', backHome: 'Zur Startseite',
     onlyEn: 'Diese Seite gibt es auf Englisch.', footerTag: 'Fachkräfte, die Ihren Betrieb tragen.',
@@ -52,6 +54,7 @@ export const UI: Record<'en' | 'de' | 'sv', Record<string, string>> = {
     calcNote: 'Nur zur Veranschaulichung. Ersetzen Sie die Vorgaben durch Ihre eigenen Zahlen; die Gebühr ist eine Annahme, bis BackSkill die Preisliste bestätigt.',
   },
   sv: {
+    search: 'Sök yrken, länder, kostnader…', clear: 'Rensa', noResults: 'Inga träffar. Prova ”sjuksköterska”, ”tillstånd” eller ”kostnad”.', faqTag: 'FAQ', prev: 'Föregående', next: 'Nästa', chatOpen: 'Öppna chatt', chatClose: 'Stäng chatt', online: 'Online', close: 'Stäng', megaAll: 'Visa alla',
     skip: 'Hoppa till innehåll', menu: 'Meny', market: 'Marknad & språk', candidates: 'För yrkesfolk', book: 'Boka samtal',
     home: 'Start', notFound: 'Sidan finns inte', notFoundBody: 'Sidan finns inte på den här marknaden eller har flyttats.', backHome: 'Till startsidan',
     onlyEn: 'Den här sidan finns på engelska.', footerTag: 'Kompetensen som säkrar din drift.',

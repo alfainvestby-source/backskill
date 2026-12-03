@@ -26,7 +26,8 @@ for (const page of PAGES) {
     for (const b of c!.blocks) {
       const ctas = 'primary' in b || 'secondary' in b ? [(b as { primary?: { to: string } }).primary, (b as { secondary?: { to: string } }).secondary] : []
       for (const cta of ctas) if (cta && !cta.to.startsWith('http') && !pageById(cta.to)) errors.push(`${page.id}/${lang}: CTA → unknown page "${cta.to}"`)
-      if (b.type === 'cards') for (const i of b.items) if (i.to && !pageById(i.to)) errors.push(`${page.id}/${lang}: card → unknown page "${i.to}"`)
+      if (b.type === 'cards' || b.type === 'filtercards') for (const i of b.items) if (i.to && !pageById(i.to)) errors.push(`${page.id}/${lang}: card → unknown page "${i.to}"`)
+      if (b.type === 'pricing') for (const pl of b.plans) if (!pl.cta.to.startsWith('http') && !pageById(pl.cta.to)) errors.push(`${page.id}/${lang}: plan CTA → unknown page "${pl.cta.to}"`)
     }
   }
   if (page.parent && !pageById(page.parent)) errors.push(`${page.id}: unknown parent "${page.parent}"`)
@@ -40,7 +41,7 @@ for (const lang of ['en', 'de', 'sv'] as Lang[]) {
     if (seen.has(path)) errors.push(`${lang}: duplicate path "${path}" (${seen.get(path)} and ${p.id})`)
     seen.set(path, p.id)
   }
-  for (const g of navFor(lang)) for (const id of [g.to, ...(g.items ?? []).map((i) => i.to)].filter(Boolean) as string[]) if (!pageById(id)) errors.push(`nav/${lang}: unknown page "${id}"`)
+  for (const g of navFor(lang)) for (const id of [g.to, g.intro?.to, g.promo?.to, ...(g.items ?? []).map((i) => i.to)].filter(Boolean) as string[]) if (!pageById(id)) errors.push(`nav/${lang}: unknown page "${id}"`)
   for (const c of footerFor(lang)) for (const i of c.items) if (i.to && !pageById(i.to)) errors.push(`footer/${lang}: unknown page "${i.to}"`)
 }
 

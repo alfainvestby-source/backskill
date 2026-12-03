@@ -1,4 +1,5 @@
 import type { Page } from '../types'
+import { MARKETS, ROLE_FILTER_EN } from './shared'
 
 const bookEn = { label: 'Book a call', to: 'book' }
 const bookDe = { label: 'Gespräch buchen', to: 'book' }
@@ -95,6 +96,63 @@ export const companyPages: Page[] = [
           { type: 'list', h2: 'Wo wir sie einsetzen', items: ['Ein Assistent, der häufige Fragen auf der Website und am Telefon beantwortet und sich als automatisiert zu erkennen gibt', 'Dokumentenverarbeitung: Zeugnisse und Formulare für Anerkennungs- und Visumsanträge lesen und ordnen', 'Onboarding-Kurse aus Dokumenten der Arbeitgeber', 'Terminplanung und Erinnerungen'] },
           { type: 'list', h2: 'Wo wir sie nie einsetzen', items: ['Fachkräfte bewerten, ranken, filtern oder aussortieren', 'Einstellungs- oder Vertragsentscheidungen', 'Sprach- oder Fachprüfungen (das übernehmen akkreditierte Anbieter und Fachleute)'] },
           { type: 'text', h2: 'Mit einem Menschen sprechen', body: ['Sie können im Assistenten jederzeit nach einem Menschen fragen oder an {{email_sales}} schreiben.'] },
+        ] },
+    },
+  },
+  // ---------------------------------------------------------------- component library (noindex, not linked; sample content only)
+  {
+    id: 'component-library', template: 'T00 Library', parent: 'home', schema: 'legal', noindex: true,
+    content: {
+      en: { path: 'component-library', crumb: 'Component library', title: 'Component Library | BackSkill',
+        description: 'Saved components from the reference designs for later reuse: pricing, testimonials, live chat, announcement bar, smart filter and logos.',
+        blocks: [
+          { type: 'hero', h1: 'Component library', lead: 'Components saved from the Spark reference for later use. Everything below uses sample content: never publish these quotes, names or prices as real. Each block is a content type: copy the block into any page in src/content/pages and replace the sample values.' },
+          { type: 'marquee', label: 'Scrolling logos (block: marquee) · use real, permitted logos as { src, alt }', items: MARKETS.en },
+          { type: 'filtercards', h2: 'Smart filter (block: filtercards)', body: 'Pills with counts come from item tags; search filters titles and text. Live on Roles and Industries.', allLabel: 'All', searchLabel: 'Search roles', items: ROLE_FILTER_EN },
+          { type: 'pricing', h2: 'Pricing · cards (block: pricing, variant: cards)', body: 'Up to 3 plans, highlighted plan with a badge, optional two-way toggle. Sample prices.', variant: 'cards',
+            toggle: { a: 'Direct hire', b: 'Bridge', note: 'Bridge is billed per worker per month.' },
+            plans: [
+              { name: 'Pilot', desc: '1–3 hires to test the fit', price: ['€4,900', '€3,900'], unit: '/ hire', cta: { label: 'Get a quote', to: 'book' }, features: ['3 dossiers per role', 'Recognition and visa', 'Onboarding courses'] },
+              { name: 'Team', desc: '4–10 hires in one market', price: ['€4,400', '€3,600'], unit: '/ hire', badge: 'Most chosen', cta: { label: 'Get a quote', to: 'book' }, features: ['Everything in Pilot', 'Dedicated case owner', 'Live status page'] },
+              { name: 'Programme', desc: 'Multi-site, multi-market pipelines', price: ['Custom', 'Custom'], unit: '', cta: { label: 'Talk to us', to: 'book' }, features: ['Everything in Team', 'Quarterly cohorts', 'Framework agreement'] },
+            ] },
+          { type: 'pricing', h2: 'Pricing · compact (variant: compact)', body: 'Up to 5 narrow plans with dark buttons. Sample prices.', variant: 'compact',
+            plans: [
+              { name: 'Care, regulated', desc: 'Registered nurses', price: ['€5,900'], unit: '/ hire', cta: { label: 'Get a quote', to: 'book' }, features: ['B2 tested', 'Recognition handled'] },
+              { name: 'Care assistants', desc: 'Care homes, home care', price: ['€3,900'], unit: '/ hire', cta: { label: 'Get a quote', to: 'book' }, features: ['Practical assessment'] },
+              { name: 'Hospitality', desc: 'Chefs and cooks', price: ['€3,500'], unit: '/ hire', badge: 'Seasonal', cta: { label: 'Get a quote', to: 'book' }, features: ['Cooking test on video'] },
+              { name: 'Logistics', desc: 'CE drivers, warehouse', price: ['€4,200'], unit: '/ hire', cta: { label: 'Get a quote', to: 'book' }, features: ['Licence conversion'] },
+              { name: 'Skilled trades', desc: 'Electricians, welders', price: ['€4,600'], unit: '/ hire', cta: { label: 'Get a quote', to: 'book' }, features: ['Trade test'] },
+            ] },
+          { type: 'pricing', h2: 'Pricing · single (variant: single)', body: 'One plan on a dark panel. Sample price.', variant: 'single',
+            plans: [ { name: 'Framework agreement', desc: 'All roles, all markets', price: ['From €3,900'], unit: '/ hire', cta: { label: 'Book a call', to: 'book' }, features: ['All industries', 'All 10 markets', 'Replacement guarantee'] } ] },
+          { type: 'testimonials', h2: 'Testimonials · row (block: testimonials, variant: row)', body: 'Three per view, arrows scroll. Sample quotes: publish real, approved quotes only.', variant: 'row', items: [
+            { quote: 'Sample quote. The dossiers were complete and the recognition plan was clear from day one.', name: 'Sample Reviewer A', role: 'Nursing director (sample)', rating: 5 },
+            { quote: 'Sample quote. Our new chefs had finished the kitchen course before they landed.', name: 'Sample Reviewer B', role: 'Hotel operations (sample)', rating: 5 },
+            { quote: 'Sample quote. We replaced two temp drivers with permanent hires in one quarter.', name: 'Sample Reviewer C', role: 'Fleet manager (sample)', rating: 5 },
+            { quote: 'Sample quote. One contact for visa, recognition and onboarding saved our HR team weeks.', name: 'Sample Reviewer D', role: 'HR director (sample)', rating: 5 },
+          ] },
+          { type: 'testimonials', h2: 'Testimonials · wide (variant: wide)', body: 'Four per view, edge to edge.', variant: 'wide', items: [
+            { quote: 'Sample quote. Clear timeline, no surprises.', name: 'Sample Reviewer A', role: 'Care home (sample)', rating: 5 },
+            { quote: 'Sample quote. The language level was exactly as stated on the dossier.', name: 'Sample Reviewer B', role: 'Clinic (sample)', rating: 5 },
+            { quote: 'Sample quote. Bridge covered our season while direct hires went through permits.', name: 'Sample Reviewer C', role: 'Restaurant group (sample)', rating: 5 },
+            { quote: 'Sample quote. The status page answered most of our questions.', name: 'Sample Reviewer D', role: 'Logistics (sample)', rating: 5 },
+            { quote: 'Sample quote. Fair recruitment mattered to our works council.', name: 'Sample Reviewer E', role: 'Hospital (sample)', rating: 5 },
+          ] },
+          { type: 'testimonials', h2: 'Testimonials · single (variant: single)', body: 'One centred card.', variant: 'single', items: [
+            { quote: 'Sample quote. Three dossiers, three interviews, two hires.', name: 'Sample Reviewer A', role: 'Workshop owner (sample)', rating: 5 },
+            { quote: 'Sample quote. Our first nurse started exactly when planned.', name: 'Sample Reviewer B', role: 'Care director (sample)', rating: 5 },
+          ] },
+          { type: 'testimonials', h2: 'Testimonials · marquee (variant: marquee)', body: 'Auto-scrolling, pauses on hover.', variant: 'marquee', items: [
+            { quote: 'Sample quote one.', name: 'Sample Reviewer A', role: 'Sample role', rating: 5 },
+            { quote: 'Sample quote two, a little longer to show wrapping.', name: 'Sample Reviewer B', role: 'Sample role', rating: 5 },
+            { quote: 'Sample quote three.', name: 'Sample Reviewer C', role: 'Sample role', rating: 5 },
+            { quote: 'Sample quote four.', name: 'Sample Reviewer D', role: 'Sample role', rating: 5 },
+          ] },
+          { type: 'demo', h2: 'Live chat (src/content/site.ts → LIVE_CHAT)', body: 'Off by default. Enable it and add the channels you staff; it appears bottom-left on every page. Later the card can host the 24/7 assistant.', component: 'livechat' },
+          { type: 'demo', h2: 'Announcement bar (src/content/site.ts → ANNOUNCEMENT)', body: 'Off by default. Enable it with your message; it sits above the header, sweeps colour, and remembers dismissal per id.', component: 'announcement' },
+          { type: 'demo', h2: 'Mega menu (live in the header)', body: 'Intro, items with icon and description, and a promo card per group. Content lives in src/content/nav.ts.', component: 'megamenu' },
+          { type: 'cta', h2: 'Hero search', body: 'The instant site search is live in the home hero (all languages). Its block option is hero.search.', primary: { label: 'See it on the home page', to: 'home' } },
         ] },
     },
   },

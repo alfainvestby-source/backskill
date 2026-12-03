@@ -1,4 +1,5 @@
 import type { Page } from '../types'
+import { ROLE_FILTER_EN } from './shared'
 
 const bookEn = { label: 'Book a call', to: 'book' }
 const bookDe = { label: 'Gespräch buchen', to: 'book' }
@@ -12,14 +13,7 @@ export const commercialPages: Page[] = [
         description: 'Registered nurses, care assistants, chefs, CE truck drivers, electricians and welders: requirements, checks and timelines for each role we recruit.',
         blocks: [
           { type: 'hero', h1: 'Roles we recruit, and how we test each one', lead: 'Every role has its own requirements, practical test and paperwork. Pick yours.' },
-          { type: 'cards', h2: 'All roles', items: [
-            { title: 'Registered nurses', text: 'B2 tested, clinical scenario, recognition handled.', to: 'role-nurses' },
-            { title: 'Care assistants', text: 'Practical care assessment, local rules checked.', to: 'role-care-assistants' },
-            { title: 'Chefs & cooks', text: 'Recorded cooking test.', to: 'role-chefs' },
-            { title: 'Truck drivers (CE)', text: 'Driving assessment, licence conversion, Code 95.', to: 'role-truck-drivers' },
-            { title: 'Electricians', text: 'Trade test, local authorisation planned.', to: 'role-electricians' },
-            { title: 'Welders', text: 'Welding test, ISO 9606 certificates.', to: 'role-welders' },
-          ] },
+          { type: 'filtercards', h2: 'All roles', body: 'Filter by industry or search for a role. Roles marked “on request” are recruited to order.', allLabel: 'All', searchLabel: 'Search roles', items: ROLE_FILTER_EN },
           { type: 'cta', h2: 'Looking for another role?', body: 'We also recruit kitchen assistants, bus drivers, warehouse operatives and CNC technicians on request.', primary: bookEn },
         ] },
     },

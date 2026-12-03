@@ -6,10 +6,18 @@ import { Stepper, Step } from '@astryxdesign/core/Stepper'
 import { AppLink } from './AppLink'
 import { Calculator } from './Calculator'
 import { LeadForm } from './LeadForm'
+import { Marquee } from './Marquee'
+import { FilterCards } from './FilterCards'
+import { SiteSearch } from './SiteSearch'
+import { Pricing } from './Pricing'
+import { Testimonials } from './Testimonials'
+import { LiveChat } from './LiveChat'
+import { AnnouncementBar } from './AnnouncementBar'
+import { ANNOUNCEMENT, LIVE_CHAT } from '../content/site'
 import { hrefFor } from '../content'
 import { faqById } from '../content/faq'
 import { resolveFacts } from '../content/facts'
-import { localizeText } from '../content/locales'
+import { localizeText, ui } from '../content/locales'
 import type { Block, Cta, Lang, LocaleConfig } from '../content/types'
 
 export function Blocks({ blocks, locale }: { blocks: Block[]; locale: LocaleConfig }) {
@@ -37,6 +45,10 @@ function BlockView({ block: b, locale, T, first }: { block: Block; locale: Local
             <div>
               <h1>{T(b.h1)}</h1>
               <p className="lead">{T(b.lead)}</p>
+              {b.search && (
+                <SiteSearch locale={locale} placeholder={T(b.search.placeholder)} suggestions={b.search.suggestions.map(T)}
+                  labels={{ search: ui(locale.lang).search, clear: ui(locale.lang).clear, none: ui(locale.lang).noResults, faq: ui(locale.lang).faqTag }} />
+              )}
               {(b.primary || b.secondary) && (
                 <div className="ctas">
                   {b.primary && <CtaButton cta={b.primary} locale={locale} variant="primary" T={T} />}
@@ -144,7 +156,7 @@ function BlockView({ block: b, locale, T, first }: { block: Block; locale: Local
       )
     case 'faq':
       return (
-        <section className="band tint">
+        <section className="band tint" id="faq">
           <div className="wrap narrow">
             <h2>{T(b.h2)}</h2>
             <div className="faq">
@@ -178,6 +190,54 @@ function BlockView({ block: b, locale, T, first }: { block: Block; locale: Local
           </div>
         </section>
       )
+    case 'marquee':
+      return <Marquee label={b.label} items={b.items} T={T} />
+    case 'filtercards':
+      return (
+        <section className="band">
+          <div className="wrap">
+            <h2>{T(b.h2)}</h2>
+            {b.body && <p className="intro">{T(b.body)}</p>}
+            <FilterCards items={b.items.map((i) => ({ ...i, title: T(i.title), text: T(i.text), tag: T(i.tag) }))} allLabel={T(b.allLabel)} searchLabel={T(b.searchLabel)} hrefFor={(id) => hrefFor(id, locale).href} />
+          </div>
+        </section>
+      )
+    case 'pricing':
+      return (
+        <section className="band">
+          <div className="wrap">
+            <h2 className="center">{T(b.h2)}</h2>
+            {b.body && <p className="intro center">{T(b.body)}</p>}
+            <Pricing block={b} T={T} hrefFor={(to) => hrefFor(to, locale).href} />
+          </div>
+        </section>
+      )
+    case 'testimonials':
+      return (
+        <section className="band">
+          <div className="wrap">
+            <h2>{T(b.h2)}</h2>
+            {b.body && <p className="intro">{T(b.body)}</p>}
+            <Testimonials block={b} T={T} prevLabel={ui(locale.lang).prev} nextLabel={ui(locale.lang).next} />
+          </div>
+        </section>
+      )
+    case 'demo': {
+      const t = ui(locale.lang)
+      return (
+        <section className="band">
+          <div className="wrap">
+            <h2>{T(b.h2)}</h2>
+            {b.body && <p className="intro">{T(b.body)}</p>}
+            <div className="demo-stage">
+              {b.component === 'livechat' && <LiveChat config={LIVE_CHAT} lang={locale.lang} mode="inline" labels={{ open: t.chatOpen, close: t.chatClose, online: t.online }} />}
+              {b.component === 'announcement' && <AnnouncementBar config={ANNOUNCEMENT} lang={locale.lang} href={ANNOUNCEMENT.link ? hrefFor(ANNOUNCEMENT.link.to, locale).href : undefined} closeLabel={t.close} preview />}
+              {b.component === 'megamenu' && <p className="demo-note">↑ Hover or focus Industries, Roles, How it works, Compliance or Resources in the header.</p>}
+            </div>
+          </div>
+        </section>
+      )
+    }
     case 'cta':
       return (
         <section className="cta-band">

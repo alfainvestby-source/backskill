@@ -52,6 +52,23 @@ Built with CSS keyframes, transitions and scroll-driven animations (`animation-t
 - **Add a theme:** `src/themes/<id>.css` with selectors under `[data-bs-theme="<id>"]`, link it in `src/routes/__root.tsx`, add it to `src/themes/registry.ts` (with `motion: 'spark'` or `''`).
 - **Remove the picker:** delete `<ThemePicker />` in `__root.tsx` (or build with `VITE_THEME_PICKER=0`), then ship the choice with `VITE_DEFAULT_THEME=<id>` and `VITE_DEFAULT_MOTION=spark|''`. Unlink unused theme stylesheets.
 
+## Component library
+
+Reusable components saved from the Spark references (`src/components/*`, styles in `src/components.css`, all theme-aware). Preview every one at **`/en/component-library/`** (noindex, not in the sitemap or menus; sample content only).
+
+| Component | Block / config | Status |
+|---|---|---|
+| Mega menu | `src/content/nav.ts` (intro, items with icon + description, promo card) | **Live** in the header (desktop); mobile keeps the drawer |
+| Scrolling logos | block `marquee` (`items`: text or `{ src, alt }`) | **Live** on home, section 2 (markets as wordmarks; swap in real, permitted client logos) |
+| Hero search | hero option `search` | **Live** on home (EN/DE/SV): instant search over pages + FAQ, keyboard navigation, highlighted matches |
+| Smart filter | block `filtercards` | **Live** on Roles and Industries hubs |
+| Pricing plans | block `pricing`, variants `cards` (≤3, toggle, badge), `compact` (≤5), `single` (dark) | Saved for later |
+| Testimonial slider | block `testimonials`, variants `row`, `wide`, `single`, `marquee` | Saved for later, real approved quotes only |
+| Live chat | `LIVE_CHAT` in `src/content/site.ts` | Saved, off. Plain links (WhatsApp/Messenger/email/phone), no third-party script; future home of the 24/7 assistant |
+| Announcement bar | `ANNOUNCEMENT` in `src/content/site.ts` | Saved, off. Colour sweep, remembers dismissal per id |
+
+To use a saved block, copy it from `src/content/pages/company.ts` (component-library page) into a page and replace the sample values. No new libraries: icons come from `lucide-react` (already used by Astryx, tree-shaken to the ~25 icons in `src/components/icons.tsx`).
+
 ## Editing content
 
 Everything lives in `src/content/`:

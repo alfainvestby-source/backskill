@@ -124,6 +124,9 @@
     [data-bs-motion="spark"] .facts,
     [data-bs-motion="spark"] .faq > *,
     [data-bs-motion="spark"] .calc,
+    [data-bs-motion="spark"] .fc-grid > li,
+    [data-bs-motion="spark"] .pr-plan,
+    [data-bs-motion="spark"] .tm-track,
     [data-bs-motion="spark"] .lead-form,
     [data-bs-motion="spark"] .cta-band p,
     [data-bs-motion="spark"] .cta-band .ctas {

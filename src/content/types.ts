@@ -39,7 +39,17 @@ export interface Cta {
 }
 
 export type Block =
-  | { type: 'hero'; h1: string; lead: string; primary?: Cta; secondary?: Cta; badges?: string[] }
+  | { type: 'hero'; h1: string; lead: string; primary?: Cta; secondary?: Cta; badges?: string[]; search?: { placeholder: string; suggestions: string[] } }
+  /** Scrolling wordmarks/logos (Spark "Scrolling Logo Carousel"). Use real, permitted logos only. */
+  | { type: 'marquee'; label?: string; items: (string | { src: string; alt: string })[] }
+  /** Filterable card grid with pills + search (Spark "Smart Filter"). Filters come from item tags. */
+  | { type: 'filtercards'; h2: string; body?: string; allLabel: string; searchLabel: string; items: { title: string; text: string; tag: string; to?: string; icon?: string }[] }
+  /** Pricing (Spark "Pricing Plan"): 'cards' = up to 3 with highlight, 'compact' = up to 5, 'single' = one dark plan. */
+  | { type: 'pricing'; h2: string; body?: string; variant: 'cards' | 'compact' | 'single'; toggle?: { a: string; b: string; note?: string }; plans: { name: string; desc: string; price: [string, string?]; unit: string; badge?: string; cta: Cta; features: string[] }[] }
+  /** Testimonials (Spark "Testimonial Slider"): 'row' = 3 per view, 'wide' = 4 edge-to-edge, 'single' = one centred, 'marquee' = auto-scrolling. Real, approved quotes only. */
+  | { type: 'testimonials'; h2: string; body?: string; variant: 'row' | 'wide' | 'single' | 'marquee'; items: { quote: string; name: string; role: string; rating?: number }[] }
+  /** Live demo of a site-level component on the component library page. */
+  | { type: 'demo'; h2: string; body?: string; component: 'livechat' | 'announcement' | 'megamenu' }
   | { type: 'text'; h2: string; body: string[]; aside?: string[] }
   | { type: 'dossiers'; h2: string; body: string; note: string }
   | { type: 'steps'; h2: string; body?: string; steps: { label: string; description: string }[] }
@@ -87,4 +97,21 @@ export interface Fact {
   value: null | string | Partial<Record<LocaleConfig['currency'], string>>
   /** Wording used while the value is unconfirmed. */
   fallback: Partial<Record<Lang, string>>
+}
+
+/** Site-level, page-independent components (rendered by the root layout when enabled). */
+export interface AnnouncementConfig {
+  enabled: boolean
+  /** Change the id to show a dismissed announcement again. */
+  id: string
+  text: Partial<Record<Lang, string>>
+  link?: { label: Partial<Record<Lang, string>>; to: string }
+}
+
+export interface LiveChatConfig {
+  enabled: boolean
+  agent: { name: string; initials: string }
+  greeting: Partial<Record<Lang, string>>
+  /** Channels open in a new tab: wa.me/<number>, m.me/<page>, mailto:… — leave a channel out if you do not run it. */
+  channels: { kind: 'whatsapp' | 'messenger' | 'email' | 'phone'; label: Partial<Record<Lang, string>>; href: string }[]
 }

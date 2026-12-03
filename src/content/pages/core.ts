@@ -1,4 +1,5 @@
 import type { Page } from '../types'
+import { MARKETS } from './shared'
 
 const bookEn = { label: 'Book a call', to: 'book' }
 const bookDe = { label: 'Gespräch buchen', to: 'book' }
@@ -15,7 +16,9 @@ export const corePages: Page[] = [
         title: 'Hire Verified Skilled Workers from Abroad | BackSkill',
         description: 'Nurses, chefs, drivers and tradespeople, verified for skill and language and hired on your contract. Recognition, visas and onboarding handled.',
         blocks: [
-          { type: 'hero', h1: 'Skilled workers from abroad who back your operation', lead: 'BackSkill finds, verifies and relocates nurses, chefs, drivers and tradespeople for employers in DACH, the Nordics and the Baltics. You review 3 verified dossiers, hire on your own contract, and we handle recognition, visas and onboarding.', primary: bookEn, secondary: { label: 'See how it works', to: 'how-it-works' }, badges: ['3 dossiers, not 30 CVs', 'Your contract, our backing', '10 markets'] },
+          { type: 'hero', h1: 'Skilled workers from abroad who back your operation', lead: 'BackSkill finds, verifies and relocates nurses, chefs, drivers and tradespeople for employers in DACH, the Nordics and the Baltics. You review 3 verified dossiers, hire on your own contract, and we handle recognition, visas and onboarding.', primary: bookEn, secondary: { label: 'See how it works', to: 'how-it-works' }, badges: ['3 dossiers, not 30 CVs', 'Your contract, our backing', '10 markets'],
+            search: { placeholder: 'Which role do you need? Try “nurse” or “truck driver”', suggestions: ['Nurses', 'Truck drivers', 'Recognition', 'Costs', 'Visa'] } },
+          { type: 'marquee', label: 'Recruiting for employers in', items: MARKETS.en },
           { type: 'dossiers', h2: 'Three verified dossiers, not thirty CVs', body: 'Every candidate passes the BackSkill Verified standard before you see them: credentials checked at source, a practical skills test, two reference calls and a CEFR language test. You get 3 dossiers within {{dossier_days}} working days of your brief, ready to interview.', note: 'Illustration with anonymised sample data.' },
           { type: 'cards', h2: 'Industries we staff', items: [
             { title: 'Healthcare & care', text: 'Registered nurses, care assistants and specialist nurses for hospitals, care homes and home care.', to: 'industry-healthcare' },
@@ -50,7 +53,9 @@ export const corePages: Page[] = [
         title: 'Fachkräfte aus dem Ausland, geprüft & fest | BackSkill',
         description: 'Pflegekräfte, Köche, Fahrer und Handwerker: geprüft auf Können und Sprache, direkt bei Ihnen angestellt. Anerkennung, Visum und Onboarding inklusive.',
         blocks: [
-          { type: 'hero', h1: 'Fachkräfte aus dem Ausland, die Ihren Betrieb tragen', lead: 'BackSkill findet, prüft und begleitet Pflegekräfte, Köche, Berufskraftfahrer und Handwerker für Arbeitgeber in DACH, Skandinavien und dem Baltikum. Sie sehen 3 geprüfte Dossiers, stellen direkt bei sich ein, und wir übernehmen Anerkennung, Visum und Onboarding.', primary: bookDe, secondary: { label: 'So funktioniert’s', to: 'how-it-works' }, badges: ['3 Dossiers statt 30 Lebensläufe', 'Ihr Vertrag, unser Rückhalt', '10 Länder'] },
+          { type: 'hero', h1: 'Fachkräfte aus dem Ausland, die Ihren Betrieb tragen', lead: 'BackSkill findet, prüft und begleitet Pflegekräfte, Köche, Berufskraftfahrer und Handwerker für Arbeitgeber in DACH, Skandinavien und dem Baltikum. Sie sehen 3 geprüfte Dossiers, stellen direkt bei sich ein, und wir übernehmen Anerkennung, Visum und Onboarding.', primary: bookDe, secondary: { label: 'So funktioniert’s', to: 'how-it-works' }, badges: ['3 Dossiers statt 30 Lebensläufe', 'Ihr Vertrag, unser Rückhalt', '10 Länder'],
+            search: { placeholder: 'Welchen Beruf suchen Sie? Z. B. „Pflege“ oder „Fahrer“', suggestions: ['Pflegekräfte', 'Berufskraftfahrer', 'Anerkennung', 'Kosten', 'Visum'] } },
+          { type: 'marquee', label: 'Wir rekrutieren für Arbeitgeber in', items: MARKETS.de },
           { type: 'dossiers', h2: 'Drei geprüfte Dossiers statt dreißig Lebensläufe', body: 'Jede Fachkraft durchläuft den BackSkill-Verified-Standard, bevor Sie sie sehen: Nachweise an der Quelle geprüft, praktischer Fachtest, zwei Referenzgespräche und ein Sprachtest nach GER. Sie erhalten 3 Dossiers innerhalb von {{dossier_days}} Werktagen nach Ihrem Auftrag.', note: 'Darstellung mit anonymisierten Beispieldaten.' },
           { type: 'cards', h2: 'Branchen, für die wir rekrutieren', items: [
             { title: 'Pflege & Gesundheit', text: 'Pflegefachkräfte, Pflegehilfskräfte und Fachpflege für Kliniken, Pflegeheime und ambulante Dienste.', to: 'industry-healthcare' },
@@ -85,7 +90,9 @@ export const corePages: Page[] = [
         title: 'Rekrytera yrkesfolk från utlandet, verifierat | BackSkill',
         description: 'Sjuksköterskor, kockar, chaufförer och hantverkare – verifierade och anställda direkt hos er. Legitimation, arbetstillstånd och introduktion ingår.',
         blocks: [
-          { type: 'hero', h1: 'Yrkesfolk från utlandet som säkrar din drift', lead: 'BackSkill hittar, verifierar och flyttar sjuksköterskor, kockar, chaufförer och hantverkare till arbetsgivare i Norden, DACH och Baltikum. Du får 3 verifierade profiler, anställer direkt, och vi sköter legitimation, arbetstillstånd och introduktion.', primary: bookSv, badges: ['3 profiler, inte 30 CV:n', 'Ert avtal, vårt stöd', '10 marknader'] },
+          { type: 'hero', h1: 'Yrkesfolk från utlandet som säkrar din drift', lead: 'BackSkill hittar, verifierar och flyttar sjuksköterskor, kockar, chaufförer och hantverkare till arbetsgivare i Norden, DACH och Baltikum. Du får 3 verifierade profiler, anställer direkt, och vi sköter legitimation, arbetstillstånd och introduktion.', primary: bookSv, badges: ['3 profiler, inte 30 CV:n', 'Ert avtal, vårt stöd', '10 marknader'],
+            search: { placeholder: 'Vilket yrke behöver ni? T.ex. ”sjuksköterska”', suggestions: ['Sjuksköterskor', 'Kockar', 'Legitimation', 'Priser'] } },
+          { type: 'marquee', label: 'Vi rekryterar till arbetsgivare i', items: MARKETS.sv },
           { type: 'dossiers', h2: 'Tre verifierade profiler, inte trettio CV:n', body: 'Varje kandidat går igenom BackSkill Verified innan du ser dem: meriter kontrollerade vid källan, praktiskt yrkestest, två referenssamtal och ett språktest enligt GERS. Du får 3 profiler inom {{dossier_days}} arbetsdagar.', note: 'Illustration med anonymiserade exempeldata.' },
           { type: 'cards', h2: 'Branscher vi rekryterar till', items: [
             { title: 'Vård & omsorg', text: 'Sjuksköterskor och undersköterskor till sjukhus, boenden och hemtjänst.', to: 'industry-healthcare' },

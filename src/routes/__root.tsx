@@ -14,11 +14,16 @@ import resetCss from '@astryxdesign/core/reset.css?url'
 import astryxCss from '@astryxdesign/core/astryx.css?url'
 import themeCss from '@astryxdesign/theme-neutral/theme.css?url'
 import appCss from '../styles.css?url'
+import componentsCss from '../components.css?url'
 import nodThemeCss from '../themes/nod.css?url'
 import sparkThemeCss from '../themes/spark.css?url'
 import motionCss from '../themes/motion.css?url'
 import { AppLink } from '../components/AppLink'
-import { LOCALES } from '../content/locales'
+import { LOCALES, ui } from '../content/locales'
+import { hrefFor } from '../content'
+import { ANNOUNCEMENT, LIVE_CHAT } from '../content/site'
+import { AnnouncementBar } from '../components/AnnouncementBar'
+import { LiveChat } from '../components/LiveChat'
 import { ThemePicker } from '../components/ThemePicker'
 import { DEFAULT_MOTION, DEFAULT_THEME, PICKER_ENABLED, themeBootScript } from '../themes/registry'
 
@@ -39,6 +44,7 @@ export const Route = createRootRoute({
       { rel: 'stylesheet', href: astryxCss },
       { rel: 'stylesheet', href: themeCss },
       { rel: 'stylesheet', href: appCss },
+      { rel: 'stylesheet', href: componentsCss },
       { rel: 'stylesheet', href: nodThemeCss },
       { rel: 'stylesheet', href: sparkThemeCss },
       { rel: 'stylesheet', href: motionCss },
@@ -65,7 +71,16 @@ function RootDocument({ children }: { children: ReactNode }) {
         </div>
         <InternationalizationProvider locale={locale.hreflang} messages={catalogs}>
           <Theme theme={neutralTheme}>
-            <LinkProvider component={AppLink}>{children}</LinkProvider>
+            <LinkProvider component={AppLink}>
+              {ANNOUNCEMENT.enabled && (
+                <AnnouncementBar config={ANNOUNCEMENT} lang={locale.lang} closeLabel={ui(locale.lang).close}
+                  href={ANNOUNCEMENT.link ? hrefFor(ANNOUNCEMENT.link.to, locale).href : undefined} />
+              )}
+              {children}
+              {LIVE_CHAT.enabled && (
+                <LiveChat config={LIVE_CHAT} lang={locale.lang} labels={{ open: ui(locale.lang).chatOpen, close: ui(locale.lang).chatClose, online: ui(locale.lang).online }} />
+              )}
+            </LinkProvider>
           </Theme>
         </InternationalizationProvider>
         {PICKER_ENABLED && <ThemePicker />}

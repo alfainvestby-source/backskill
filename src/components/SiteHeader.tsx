@@ -3,6 +3,7 @@ import { AppLink } from './AppLink'
 import { hrefFor, pathFor, PUBLISHED } from '../content'
 import { localizeText, ui } from '../content/locales'
 import { navFor } from '../content/nav'
+import { ContentIcon } from './icons'
 import type { LocaleConfig } from '../content/types'
 
 export function SiteHeader({ locale, pageId }: { locale: LocaleConfig; pageId?: string }) {
@@ -28,12 +29,35 @@ export function SiteHeader({ locale, pageId }: { locale: LocaleConfig; pageId?: 
                 ) : (
                   <>
                     <button type="button" aria-haspopup="true">{L(g.label)}</button>
-                    <ul className="menu">
-                      {g.items!.map((i) => {
-                        const h = link(i.to)
-                        return <li key={i.to}><AppLink href={h.href} hrefLang={h.lang}>{L(i.label)}{h.lang ? <small> (EN)</small> : null}</AppLink></li>
-                      })}
-                    </ul>
+                    <div className="mega" role="group" aria-label={L(g.label)}>
+                      {g.intro && (
+                        <div className="mega-intro">
+                          <p className="mega-title">{L(g.intro.title)}</p>
+                          <p>{L(g.intro.text)}</p>
+                          {g.intro.to && <AppLink href={link(g.intro.to).href} className="mega-all">{t.megaAll} →</AppLink>}
+                        </div>
+                      )}
+                      <ul className="mega-items">
+                        {g.items!.map((i) => {
+                          const h = link(i.to)
+                          return (
+                            <li key={i.to}>
+                              <AppLink href={h.href} hrefLang={h.lang}>
+                                <span className="mega-ic"><ContentIcon name={i.icon} /></span>
+                                <span><b>{L(i.label)}{h.lang ? <small> (EN)</small> : null}</b>{i.desc && <small>{L(i.desc)}</small>}</span>
+                              </AppLink>
+                            </li>
+                          )
+                        })}
+                      </ul>
+                      {g.promo && (
+                        <AppLink href={link(g.promo.to).href} className="mega-promo">
+                          <b>{L(g.promo.title)}</b>
+                          <span>{L(g.promo.text)}</span>
+                          <span className="mega-promo-cta">{L(g.promo.cta)} →</span>
+                        </AppLink>
+                      )}
+                    </div>
                   </>
                 )}
               </li>

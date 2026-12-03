@@ -1,4 +1,5 @@
 import type { Block, Page } from '../types'
+import { ROLE_FILTER_EN } from './shared'
 
 const bookEn = { label: 'Book a call', to: 'book' }
 const bookDe = { label: 'Gespräch buchen', to: 'book' }
@@ -24,14 +25,7 @@ export const industryPages: Page[] = [
             { title: 'Transport & logistics', text: 'CE truck drivers, bus drivers, warehouse teams.', to: 'industry-logistics' },
             { title: 'Construction & skilled trades', text: 'Electricians, welders, CNC and mechatronics.', to: 'industry-trades' },
           ] },
-          { type: 'cards', h2: 'Roles we recruit most', items: [
-            { title: 'Registered nurses', text: 'B2 tested, recognition handled.', to: 'role-nurses' },
-            { title: 'Care assistants', text: 'For care homes and home care.', to: 'role-care-assistants' },
-            { title: 'Chefs & cooks', text: 'Tested at the stove.', to: 'role-chefs' },
-            { title: 'Truck drivers (CE)', text: 'Licence conversion and Code 95.', to: 'role-truck-drivers' },
-            { title: 'Electricians', text: 'Trade-tested, local rules checked.', to: 'role-electricians' },
-            { title: 'Welders', text: 'Certificates checked against ISO 9606.', to: 'role-welders' },
-          ] },
+          { type: 'filtercards', h2: 'Roles we recruit', allLabel: 'All', searchLabel: 'Search roles', items: ROLE_FILTER_EN },
           { type: 'cta', h2: 'Not sure where your role fits?', body: 'Tell us what you need and we will say honestly whether we can deliver it.', primary: bookEn },
         ],
       },
