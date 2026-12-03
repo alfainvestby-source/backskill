@@ -32,6 +32,20 @@ npm start              # node .output/server/index.mjs  (PORT, HOST, LEADS_DIR, 
 | Leads | Server function → `$LEADS_DIR/leads.jsonl` (+ optional `LEAD_WEBHOOK_URL` JSON POST), honeypot, consent required |
 | Not yet built | 24/7 voice/chat concierge (needs vendor: telephony + LLM with EU hosting), employer status page, CMS (content is file-based in `src/content`, same model as PRD §12), market guides, guides/glossary/case studies/corridor pages, cookie consent manager + analytics (no tracking is loaded today) |
 
+## Themes (look and feel)
+
+A theme is CSS only: `data-bs-theme` on `<html>` plus a stylesheet in `src/themes/` that overrides BackSkill tokens (`--bs-*`) and Astryx tokens (`--color-*`, `--font-family-*`, `--radius-*`) and restyles existing classes. Markup, components and content are identical across themes, so switching themes adds no JavaScript.
+
+| Theme | id | Notes |
+|---|---|---|
+| BackSkill default | `default` | Astryx neutral + green, Figtree |
+| Theme 1 · Forest & lime | `nod` | From reference 1: forest/lime/coral palette, Inter Tight (self-hosted; downloads only while active), pill buttons, inset lime/forest panels, lime sphere. 8 KB CSS |
+| Theme 2, Theme 3 | | Placeholders in the picker until the references arrive |
+
+- **Preview:** the floating button (bottom right) switches themes and remembers the choice; `?theme=nod` on any URL makes a shareable preview link.
+- **Add a theme:** `src/themes/<id>.css` with selectors under `[data-bs-theme="<id>"]`, link it in `src/routes/__root.tsx`, add it to `src/themes/registry.ts`.
+- **Remove the picker:** delete `<ThemePicker />` in `__root.tsx` (or build with `VITE_THEME_PICKER=0`) and ship the chosen theme with `VITE_DEFAULT_THEME=<id>`. Unused theme stylesheets can then be unlinked.
+
 ## Editing content
 
 Everything lives in `src/content/`:

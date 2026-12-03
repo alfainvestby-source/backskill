@@ -91,8 +91,8 @@ export function MarketSwitcher({ locale, pageId }: { locale: LocaleConfig; pageI
 function Mark() {
   return (
     <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" focusable="false">
-      <rect x="2" y="2" width="18" height="8" rx="2" fill="currentColor" opacity=".35" />
-      <rect x="2" y="12" width="18" height="8" rx="2" fill="currentColor" />
+      <rect className="mark-top" x="2" y="2" width="18" height="8" rx="2" fill="currentColor" opacity=".35" />
+      <rect className="mark-bottom" x="2" y="12" width="18" height="8" rx="2" fill="currentColor" />
     </svg>
   )
 }

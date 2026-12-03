@@ -14,8 +14,11 @@ import resetCss from '@astryxdesign/core/reset.css?url'
 import astryxCss from '@astryxdesign/core/astryx.css?url'
 import themeCss from '@astryxdesign/theme-neutral/theme.css?url'
 import appCss from '../styles.css?url'
+import nodThemeCss from '../themes/nod.css?url'
 import { AppLink } from '../components/AppLink'
 import { LOCALES } from '../content/locales'
+import { ThemePicker } from '../components/ThemePicker'
+import { DEFAULT_THEME, PICKER_ENABLED, themeBootScript } from '../themes/registry'
 
 // Astryx ships de, sv, no, da, fi catalogs; et, lv, lt fall back to English until we add our own (see docs/prd.md §10).
 const catalogs = { 'de-DE': deDE, 'de-AT': deDE, 'de-CH': deDE, 'sv-SE': svSE, 'nb-NO': noNO, 'da-DK': daDK, 'fi-FI': fiFI }
@@ -34,6 +37,7 @@ export const Route = createRootRoute({
       { rel: 'stylesheet', href: astryxCss },
       { rel: 'stylesheet', href: themeCss },
       { rel: 'stylesheet', href: appCss },
+      { rel: 'stylesheet', href: nodThemeCss },
       { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' },
     ],
   }),
@@ -44,8 +48,10 @@ function RootDocument({ children }: { children: ReactNode }) {
   const first = useRouterState({ select: (s) => s.location.pathname.split('/')[1] })
   const locale = LOCALES.find((l) => l.code === first) ?? LOCALES[0]
   return (
-    <html lang={locale.hreflang} data-astryx-theme="neutral">
+    <html lang={locale.hreflang} data-astryx-theme="neutral" data-bs-theme={DEFAULT_THEME} suppressHydrationWarning>
       <head>
+        {/* applies a stored or ?theme= choice before first paint */}
+        <script dangerouslySetInnerHTML={{ __html: themeBootScript() }} />
         <HeadContent />
       </head>
       <body>
@@ -54,6 +60,7 @@ function RootDocument({ children }: { children: ReactNode }) {
             <LinkProvider component={AppLink}>{children}</LinkProvider>
           </Theme>
         </InternationalizationProvider>
+        {PICKER_ENABLED && <ThemePicker />}
         <Scripts />
       </body>
     </html>

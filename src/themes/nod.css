@@ -1,0 +1,140 @@
+/* Theme 1 · Forest & lime (from reference 1)
+   Palette: forest ink #0b3b2c, action green #11603f, lime #dcf26b, coral #f26b4b, white cards.
+   Type: Inter Tight (self-hosted, variable), very tight display headlines.
+   Shape: pill buttons, 24–32px radius cards and inset colour panels, soft green-tinted shadows, lime 3D sphere.
+   Pure CSS over existing markup: no extra components, no JS. Font files load only while this theme is active. */
+@import '@fontsource-variable/inter-tight';
+
+[data-bs-theme="nod"],
+[data-bs-theme="nod"] [data-astryx-theme="neutral"] {
+  color-scheme: light;
+  --nod-forest: #0b3b2c;
+  --nod-green: #11603f;
+  --nod-lime: #dcf26b;
+  --nod-lime-soft: #f1f9cf;
+  --nod-coral: #f26b4b;
+  --nod-ink-2: #46524c;
+  --nod-shadow: 0 1px 2px rgb(11 59 44 / 0.06), 0 12px 32px rgb(11 59 44 / 0.08);
+  --nod-sphere: radial-gradient(circle at 34% 28%, #f6ffc4 0 8%, #e4f77f 30%, #cfe85a 62%, #a7c53a 100%);
+
+  /* BackSkill tokens */
+  --bs-ink: var(--nod-forest);
+  --bs-mute: var(--nod-ink-2);
+  --bs-bg: #ffffff;
+  --bs-tint: var(--nod-lime);
+  --bs-rule: #e3e9e2;
+  --bs-deep: var(--nod-forest);
+  --bs-on-deep: #ffffff;
+  --bs-amber: var(--nod-coral);
+
+  /* Astryx tokens */
+  --color-accent: var(--nod-green);
+  --color-on-accent: #ffffff;
+  --color-text-accent: var(--nod-green);
+  --color-text-primary: var(--nod-forest);
+  --color-text-secondary: var(--nod-ink-2);
+  --color-background-surface: #ffffff;
+  --color-background-card: #ffffff;
+  --font-family-heading: 'Inter Tight Variable', 'Inter Tight', Figtree, system-ui, sans-serif;
+  --font-family-body: 'Inter Tight Variable', 'Inter Tight', Figtree, system-ui, sans-serif;
+  --radius-element: 12px;
+  --radius-container: 24px;
+}
+
+/* type */
+[data-bs-theme="nod"] h1 { font-size: clamp(44px, 7.4vw, 108px); font-weight: 650; letter-spacing: -0.05em; line-height: 0.92; max-width: 11ch; }
+[data-bs-theme="nod"] h2 { font-size: clamp(34px, 4.6vw, 64px); font-weight: 650; letter-spacing: -0.045em; line-height: 0.98; max-width: 15ch; margin-bottom: 20px; }
+[data-bs-theme="nod"] h3 { font-weight: 600; letter-spacing: -0.02em; }
+[data-bs-theme="nod"] .lead, [data-bs-theme="nod"] .intro { color: var(--nod-ink-2); }
+
+/* pill buttons; primary = action green, secondary = white with hairline */
+[data-bs-theme="nod"] .astryx-button { border-radius: 999px; font-weight: 600; }
+[data-bs-theme="nod"] .ctas .astryx-button { padding-inline: 26px; min-height: 52px; font-size: 17px; }
+[data-bs-theme="nod"] .astryx-button[data-variant="secondary"] { background: #fff; color: var(--nod-forest); box-shadow: inset 0 0 0 1.5px #d5ddd6; }
+
+/* header + brand mark (lime dot over forest bar) */
+[data-bs-theme="nod"] .site-header { background: rgb(255 255 255 / 0.94); border-bottom-color: transparent; }
+[data-bs-theme="nod"] .brand { color: var(--nod-forest); }
+[data-bs-theme="nod"] .brand .mark-top { fill: var(--nod-lime); opacity: 1; }
+[data-bs-theme="nod"] .brand .mark-bottom { fill: var(--nod-green); }
+[data-bs-theme="nod"] .primary > ul > li > a, [data-bs-theme="nod"] .primary > ul > li > button { font-weight: 500; }
+[data-bs-theme="nod"] .market summary, [data-bs-theme="nod"] .drawer summary { border-radius: 999px; }
+
+/* hero: headline left, lead + buttons right, picture as a wide band below (reference layout) */
+[data-bs-theme="nod"] .hero-first { background: #ffffff; }
+[data-bs-theme="nod"] .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+[data-bs-theme="nod"] .hero-grid > div:first-child { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); column-gap: clamp(24px, 5vw, 80px); align-items: start; }
+[data-bs-theme="nod"] .hero-grid > div:first-child > h1 { grid-row: 1 / span 4; }
+[data-bs-theme="nod"] .hero-grid > div:first-child > .lead { margin-top: 10px; }
+[data-bs-theme="nod"] .hero-grid > div:only-child { grid-template-columns: minmax(0, 1fr); }
+[data-bs-theme="nod"] .hero-grid > div:only-child > h1 { grid-row: auto; max-width: 16ch; }
+[data-bs-theme="nod"] .badges .astryx-badge { background: var(--nod-lime); color: var(--nod-forest); border-radius: 999px; padding-inline: 10px; font-weight: 600; }
+[data-bs-theme="nod"] .hero-visual { aspect-ratio: auto; height: clamp(200px, 22vw, 300px); background: var(--nod-lime); border-radius: 32px; }
+[data-bs-theme="nod"] .cv-grid { grid-template-columns: repeat(15, 1fr); opacity: 0.45; align-content: center; }
+[data-bs-theme="nod"] .cv-grid span { background: rgb(11 59 44 / 0.12); }
+[data-bs-theme="nod"] .stack { display: flex; justify-content: center; align-items: center; gap: clamp(10px, 2vw, 24px); padding-inline: 4%; }
+[data-bs-theme="nod"] .mini-dossier { grid-area: auto; width: min(30%, 300px); transform: translateY(calc((var(--i) - 1) * -14px)); border-radius: 20px; box-shadow: var(--nod-shadow); }
+[data-bs-theme="nod"] .mini-avatar, [data-bs-theme="nod"] .avatar { background: var(--nod-sphere); box-shadow: inset -3px -4px 8px rgb(80 110 20 / 0.35); }
+[data-bs-theme="nod"] .mini-check { color: var(--nod-green); }
+@media (max-width: 860px) {
+  [data-bs-theme="nod"] .hero-grid > div:first-child { grid-template-columns: 1fr; }
+  [data-bs-theme="nod"] .hero-grid > div:first-child > h1 { grid-row: auto; }
+  [data-bs-theme="nod"] .mini-dossier:nth-child(n+2) { display: none; }
+  [data-bs-theme="nod"] .mini-dossier { width: 78%; transform: none; }
+}
+
+/* sections: tinted bands become inset lime panels; dividers removed */
+[data-bs-theme="nod"] .band { border-top: 0; }
+[data-bs-theme="nod"] .band.tint { background: var(--nod-lime); margin: 8px max(10px, 1.2vw); border-radius: 32px; }
+
+/* cards */
+[data-bs-theme="nod"] .astryx-card { border: 0; border-radius: 24px; box-shadow: var(--nod-shadow); }
+[data-bs-theme="nod"] .more { color: var(--nod-green); }
+[data-bs-theme="nod"] .dossier-head .astryx-badge { background: var(--nod-forest); color: #fff; border-radius: 999px; }
+[data-bs-theme="nod"] .dossier-avail { color: var(--nod-green); }
+
+/* lists, steps */
+[data-bs-theme="nod"] .checklist li::before { border-color: var(--nod-green); }
+[data-bs-theme="nod"] .aside { background: var(--nod-lime-soft); border-radius: 24px; }
+[data-bs-theme="nod"] .aside li::before { color: var(--nod-green); }
+
+/* tables: white rounded card, BackSkill column highlighted like the reference's policy row */
+[data-bs-theme="nod"] .table-wrap, [data-bs-theme="nod"] .facts { border: 0; border-radius: 24px; background: #fff; box-shadow: var(--nod-shadow); }
+[data-bs-theme="nod"] .compare thead th { background: #fff; color: var(--nod-ink-2); }
+[data-bs-theme="nod"] .compare td:nth-child(2), [data-bs-theme="nod"] .compare thead th:nth-child(2) { background: var(--nod-lime-soft); color: var(--nod-forest); }
+
+/* faq on lime panel */
+[data-bs-theme="nod"] .faq > * { border-radius: 20px; box-shadow: var(--nod-shadow); }
+
+/* calculator: forest result card, coral vs lime bars (the reference's "over" vs "covered") */
+[data-bs-theme="nod"] .calc-result { background: var(--nod-forest); color: #fff; border-radius: 28px; }
+[data-bs-theme="nod"] .calc-result .note { color: rgb(255 255 255 / 0.72); }
+[data-bs-theme="nod"] .calc-track { background: rgb(255 255 255 / 0.14); }
+[data-bs-theme="nod"] .calc-track .direct { background: var(--nod-lime); }
+[data-bs-theme="nod"] .calc-diff { border-top-color: rgb(255 255 255 / 0.18); }
+[data-bs-theme="nod"] .calc-diff strong { color: var(--nod-lime); }
+
+/* forms */
+[data-bs-theme="nod"] .form-done { background: var(--nod-lime); border-radius: 20px; }
+[data-bs-theme="nod"] .consent input { accent-color: var(--nod-green); }
+
+/* closing CTA: inset forest panel, lime button, lime sphere with progress ring */
+[data-bs-theme="nod"] .cta-band { margin: 8px max(10px, 1.2vw) 24px; border-radius: 32px; overflow: hidden; }
+[data-bs-theme="nod"] .cta-band .wrap { position: relative; min-height: 260px; }
+[data-bs-theme="nod"] .cta-band h2 { color: #fff; }
+[data-bs-theme="nod"] .cta-band .astryx-button[data-variant="primary"] { background: var(--nod-lime); color: var(--nod-forest); }
+[data-bs-theme="nod"] .cta-band .astryx-button[data-variant="secondary"] { background: transparent; color: #fff; box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.45); }
+[data-bs-theme="nod"] .cta-band .wrap::after {
+  content: ""; position: absolute; right: max(20px, 4vw); top: 50%; translate: 0 -50%;
+  width: clamp(150px, 18vw, 230px); aspect-ratio: 1; border-radius: 50%;
+  background: var(--nod-sphere);
+  box-shadow: 0 0 0 14px var(--nod-forest), 0 0 0 16px rgb(220 242 107 / 0.55), 0 30px 50px rgb(0 0 0 / 0.35);
+}
+@media (max-width: 900px) { [data-bs-theme="nod"] .cta-band .wrap::after { display: none; } }
+
+/* footer */
+[data-bs-theme="nod"] .site-footer { border-top: 0; }
+[data-bs-theme="nod"] .foot-name { color: var(--nod-forest); }
+
+/* errors and "over the limit" accents use coral */
+[data-bs-theme="nod"] .form-error { color: var(--nod-coral); }
