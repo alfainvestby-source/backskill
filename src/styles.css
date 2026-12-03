@@ -231,3 +231,11 @@ p { margin: 0 0 12px; }
 .tp-hint { margin: 10px 6px 2px; color: #666; font-size: 12.5px; }
 .tp-hint code { background: #f1f1f1; padding: 1px 4px; border-radius: 4px; }
 @media print { .theme-picker { display: none; } }
+
+/* theme hooks that are inert in the default theme */
+.cta-pair { display: inline-flex; align-items: center; }
+.cta-arrow { display: none; }
+.bs-intro { display: none; }
+.tp-toggle { display: flex; gap: 8px; align-items: flex-start; margin: 10px 6px 0; padding-top: 10px; border-top: 1px solid #eee; cursor: pointer; }
+.tp-toggle input { margin-top: 2px; }
+.tp-link { margin: 6px 6px 0 28px; padding: 0; border: 0; background: none; color: #4f46e5; text-decoration: underline; cursor: pointer; font: inherit; font-size: 13px; }

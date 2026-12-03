@@ -15,10 +15,12 @@ import astryxCss from '@astryxdesign/core/astryx.css?url'
 import themeCss from '@astryxdesign/theme-neutral/theme.css?url'
 import appCss from '../styles.css?url'
 import nodThemeCss from '../themes/nod.css?url'
+import sparkThemeCss from '../themes/spark.css?url'
+import motionCss from '../themes/motion.css?url'
 import { AppLink } from '../components/AppLink'
 import { LOCALES } from '../content/locales'
 import { ThemePicker } from '../components/ThemePicker'
-import { DEFAULT_THEME, PICKER_ENABLED, themeBootScript } from '../themes/registry'
+import { DEFAULT_MOTION, DEFAULT_THEME, PICKER_ENABLED, themeBootScript } from '../themes/registry'
 
 // Astryx ships de, sv, no, da, fi catalogs; et, lv, lt fall back to English until we add our own (see docs/prd.md §10).
 const catalogs = { 'de-DE': deDE, 'de-AT': deDE, 'de-CH': deDE, 'sv-SE': svSE, 'nb-NO': noNO, 'da-DK': daDK, 'fi-FI': fiFI }
@@ -38,6 +40,8 @@ export const Route = createRootRoute({
       { rel: 'stylesheet', href: themeCss },
       { rel: 'stylesheet', href: appCss },
       { rel: 'stylesheet', href: nodThemeCss },
+      { rel: 'stylesheet', href: sparkThemeCss },
+      { rel: 'stylesheet', href: motionCss },
       { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' },
     ],
   }),
@@ -48,13 +52,17 @@ function RootDocument({ children }: { children: ReactNode }) {
   const first = useRouterState({ select: (s) => s.location.pathname.split('/')[1] })
   const locale = LOCALES.find((l) => l.code === first) ?? LOCALES[0]
   return (
-    <html lang={locale.hreflang} data-astryx-theme="neutral" data-bs-theme={DEFAULT_THEME} suppressHydrationWarning>
+    <html lang={locale.hreflang} data-astryx-theme="neutral" data-bs-theme={DEFAULT_THEME} data-bs-motion={DEFAULT_MOTION || undefined} suppressHydrationWarning>
       <head>
         {/* applies a stored or ?theme= choice before first paint */}
         <script dangerouslySetInnerHTML={{ __html: themeBootScript() }} />
         <HeadContent />
       </head>
       <body>
+        {/* intro (motion packs only, at most every 12 h); hidden unless <html data-bs-intro> */}
+        <div className="bs-intro" aria-hidden="true">
+          <svg viewBox="0 0 22 22" width="72" height="72"><rect x="2" y="2" width="18" height="8" rx="2" fill="currentColor" opacity=".45" /><rect x="2" y="12" width="18" height="8" rx="2" fill="currentColor" /></svg>
+        </div>
         <InternationalizationProvider locale={locale.hreflang} messages={catalogs}>
           <Theme theme={neutralTheme}>
             <LinkProvider component={AppLink}>{children}</LinkProvider>

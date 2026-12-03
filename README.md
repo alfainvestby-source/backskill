@@ -32,19 +32,25 @@ npm start              # node .output/server/index.mjs  (PORT, HOST, LEADS_DIR, 
 | Leads | Server function → `$LEADS_DIR/leads.jsonl` (+ optional `LEAD_WEBHOOK_URL` JSON POST), honeypot, consent required |
 | Not yet built | 24/7 voice/chat concierge (needs vendor: telephony + LLM with EU hosting), employer status page, CMS (content is file-based in `src/content`, same model as PRD §12), market guides, guides/glossary/case studies/corridor pages, cookie consent manager + analytics (no tracking is loaded today) |
 
-## Themes (look and feel)
+## Themes (look and feel) and motion
 
-A theme is CSS only: `data-bs-theme` on `<html>` plus a stylesheet in `src/themes/` that overrides BackSkill tokens (`--bs-*`) and Astryx tokens (`--color-*`, `--font-family-*`, `--radius-*`) and restyles existing classes. Markup, components and content are identical across themes, so switching themes adds no JavaScript.
+A theme is CSS only: `data-bs-theme` on `<html>` plus a stylesheet in `src/themes/` that overrides BackSkill tokens (`--bs-*`) and Astryx tokens (`--color-*`, `--font-family-*`, `--radius-*`) and restyles existing classes. Motion is a separate layer (`data-bs-motion` on `<html>`, `src/themes/motion.css`), so any theme can run with or without animations. Markup, components and content are identical across themes.
 
 | Theme | id | Notes |
 |---|---|---|
 | BackSkill default | `default` | Astryx neutral + green, Figtree |
-| Theme 1 · Forest & lime | `nod` | From reference 1: forest/lime/coral palette, Inter Tight (self-hosted; downloads only while active), pill buttons, inset lime/forest panels, lime sphere. 8 KB CSS |
-| Theme 2, Theme 3 | | Placeholders in the picker until the references arrive |
+| Theme 1 · Forest & lime | `nod` | Reference 1: forest/lime/coral, Inter Tight, pill buttons, inset panels, lime sphere. 8 KB CSS |
+| Theme 2 · Pink & play | `spark` | Reference 2: hot pink/lavender/lime/black, centred hero, floating pill nav, pill + arrow-disc buttons, grey tiles, tilted colour cards, scalloped closing band, giant footer wordmark. 12 KB CSS. Turns on the Spark motion pack |
+| Theme 3 | | Placeholder until the reference arrives |
 
-- **Preview:** the floating button (bottom right) switches themes and remembers the choice; `?theme=nod` on any URL makes a shareable preview link.
-- **Add a theme:** `src/themes/<id>.css` with selectors under `[data-bs-theme="<id>"]`, link it in `src/routes/__root.tsx`, add it to `src/themes/registry.ts`.
-- **Remove the picker:** delete `<ThemePicker />` in `__root.tsx` (or build with `VITE_THEME_PICKER=0`) and ship the chosen theme with `VITE_DEFAULT_THEME=<id>`. Unused theme stylesheets can then be unlinked.
+**Spark motion pack** (`motion.css`, 7.5 KB, analysed from the reference video; the file header maps each effect to its timestamp):
+intro overlay (at most every 12 h), hero entrance with nav drop-in, masked heading reveal, content fade-up on scroll, scroll-linked text fill on the big statement, sticky stacking tilted step cards, arrow-disc swap on button hover, card hover lift, FAQ open colour, spinning gradient ring on hero badges, hero "lens" curve on scroll-out, scallop rise.
+Built with CSS keyframes, transitions and scroll-driven animations (`animation-timeline: view()`, Chrome/Edge 115+, Safari 26+). Browsers without it show the content fully, unanimated. Everything is off under `prefers-reduced-motion`. No animation library, no scroll listeners; the only JS is a few lines in the existing boot script that flag the intro.
+
+- **Preview:** the floating button (bottom right) switches themes, toggles animations on any theme and replays the intro; `?theme=spark` on any URL makes a shareable preview link.
+- **Use the motion on your own pages:** it keys off existing classes (`.hero-first`, `.band h2`, `.cards`, `.steps`, `.faq`, `.cta-band`, `.cta-pair`), so new pages built from the same blocks animate automatically. Colours come from `--m-*` variables a theme can set.
+- **Add a theme:** `src/themes/<id>.css` with selectors under `[data-bs-theme="<id>"]`, link it in `src/routes/__root.tsx`, add it to `src/themes/registry.ts` (with `motion: 'spark'` or `''`).
+- **Remove the picker:** delete `<ThemePicker />` in `__root.tsx` (or build with `VITE_THEME_PICKER=0`), then ship the choice with `VITE_DEFAULT_THEME=<id>` and `VITE_DEFAULT_MOTION=spark|''`. Unlink unused theme stylesheets.
 
 ## Editing content
 

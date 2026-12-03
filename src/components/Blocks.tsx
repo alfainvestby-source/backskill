@@ -19,7 +19,13 @@ export function Blocks({ blocks, locale }: { blocks: Block[]; locale: LocaleConf
 
 function CtaButton({ cta, locale, variant, T }: { cta: Cta; locale: LocaleConfig; variant: 'primary' | 'secondary'; T: (s: string) => string }) {
   const href = cta.to.startsWith('http') ? cta.to : hrefFor(cta.to, locale).href
-  return <Button label={T(cta.label)} variant={variant} size="lg" href={href} as={AppLink} />
+  // .cta-arrow is decorative: hidden by default, shown by themes that pair the pill with an arrow disc (Theme 2).
+  return (
+    <span className="cta-pair" data-variant={variant}>
+      <Button label={T(cta.label)} variant={variant} size="lg" href={href} as={AppLink} />
+      <span className="cta-arrow" aria-hidden="true">↗</span>
+    </span>
+  )
 }
 
 function BlockView({ block: b, locale, T, first }: { block: Block; locale: LocaleConfig; T: (s: string) => string; first: boolean }) {
