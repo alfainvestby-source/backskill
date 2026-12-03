@@ -1,0 +1,25 @@
+# Production: https://www.backskill.com (apex redirects to www)
+{$SITE_HOST} {
+	encode zstd gzip
+
+	# Page URLs always end with "/": 301 "/de-at/kosten" -> "/de-at/kosten/" (files and /_serverFn untouched)
+	@noslash path_regexp noslash ^(/(?:en|de-de|de-at|de-ch|sv-se|nb-no|da-dk|fi-fi|et-ee|lv-lv|lt-lt)(?:/[^.]*[^/.])?)$
+	redir @noslash {re.noslash.1}/ 301
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		X-Frame-Options "SAMEORIGIN"
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		-Server
+	}
+	@assets path /assets/*
+	header @assets Cache-Control "public, max-age=31536000, immutable"
+
+	reverse_proxy web:3000
+}
+
+{$APEX_HOST} {
+	redir https://{$SITE_HOST}{uri} 308
+}

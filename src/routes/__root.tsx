@@ -1,0 +1,61 @@
+import type { ReactNode } from 'react'
+import { HeadContent, Scripts, createRootRoute, useRouterState } from '@tanstack/react-router'
+import { Theme } from '@astryxdesign/core/theme'
+import { LinkProvider } from '@astryxdesign/core/Link'
+import { InternationalizationProvider } from '@astryxdesign/core/i18n'
+import { neutralTheme } from '@astryxdesign/theme-neutral'
+import deDE from '@astryxdesign/core/locales/de-DE.generated.js'
+import svSE from '@astryxdesign/core/locales/sv-SE.generated.js'
+import noNO from '@astryxdesign/core/locales/no-NO.generated.js'
+import daDK from '@astryxdesign/core/locales/da-DK.generated.js'
+import fiFI from '@astryxdesign/core/locales/fi-FI.generated.js'
+import fontsCss from '@astryxdesign/theme-neutral/fonts.css?url'
+import resetCss from '@astryxdesign/core/reset.css?url'
+import astryxCss from '@astryxdesign/core/astryx.css?url'
+import themeCss from '@astryxdesign/theme-neutral/theme.css?url'
+import appCss from '../styles.css?url'
+import { AppLink } from '../components/AppLink'
+import { LOCALES } from '../content/locales'
+
+// Astryx ships de, sv, no, da, fi catalogs; et, lv, lt fall back to English until we add our own (see docs/prd.md §10).
+const catalogs = { 'de-DE': deDE, 'de-AT': deDE, 'de-CH': deDE, 'sv-SE': svSE, 'nb-NO': noNO, 'da-DK': daDK, 'fi-FI': fiFI }
+
+export const Route = createRootRoute({
+  head: () => ({
+    meta: [
+      { charSet: 'utf-8' },
+      { name: 'viewport', content: 'width=device-width, initial-scale=1' },
+      { name: 'theme-color', content: '#0b6e4f' },
+      { property: 'og:site_name', content: 'BackSkill' },
+    ],
+    links: [
+      { rel: 'stylesheet', href: fontsCss },
+      { rel: 'stylesheet', href: resetCss },
+      { rel: 'stylesheet', href: astryxCss },
+      { rel: 'stylesheet', href: themeCss },
+      { rel: 'stylesheet', href: appCss },
+      { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' },
+    ],
+  }),
+  shellComponent: RootDocument,
+})
+
+function RootDocument({ children }: { children: ReactNode }) {
+  const first = useRouterState({ select: (s) => s.location.pathname.split('/')[1] })
+  const locale = LOCALES.find((l) => l.code === first) ?? LOCALES[0]
+  return (
+    <html lang={locale.hreflang} data-astryx-theme="neutral">
+      <head>
+        <HeadContent />
+      </head>
+      <body>
+        <InternationalizationProvider locale={locale.hreflang} messages={catalogs}>
+          <Theme theme={neutralTheme}>
+            <LinkProvider component={AppLink}>{children}</LinkProvider>
+          </Theme>
+        </InternationalizationProvider>
+        <Scripts />
+      </body>
+    </html>
+  )
+}

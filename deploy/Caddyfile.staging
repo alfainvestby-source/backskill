@@ -1,0 +1,13 @@
+# Staging (e.g. new.backskill.com): password-protected and never indexed.
+# Generate the hash on the VPS:  docker run --rm caddy:2-alpine caddy hash-password --plaintext 'your-password'
+# Then set STAGING_USER and STAGING_HASH in .env, and CADDYFILE=Caddyfile.staging
+{$SITE_HOST} {
+	encode zstd gzip
+	@noslash path_regexp noslash ^(/(?:en|de-de|de-at|de-ch|sv-se|nb-no|da-dk|fi-fi|et-ee|lv-lv|lt-lt)(?:/[^.]*[^/.])?)$
+	redir @noslash {re.noslash.1}/ 301
+	header X-Robots-Tag "noindex, nofollow"
+	basicauth {
+		{$STAGING_USER} {$STAGING_HASH}
+	}
+	reverse_proxy web:3000
+}

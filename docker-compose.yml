@@ -1,0 +1,38 @@
+# Production: web (Node SSR) behind Caddy (automatic HTTPS via Let's Encrypt).
+# Usage on the VPS:  cp .env.example .env && edit .env && docker compose up -d --build
+services:
+  web:
+    build:
+      context: .
+      args:
+        VITE_SITE_URL: ${VITE_SITE_URL:-https://www.backskill.com}
+    restart: unless-stopped
+    environment:
+      LEAD_WEBHOOK_URL: ${LEAD_WEBHOOK_URL:-}
+      ROBOTS_DISALLOW: ${ROBOTS_DISALLOW:-0}
+    volumes:
+      - leads:/data
+    expose:
+      - "3000"
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      - web
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      SITE_HOST: ${SITE_HOST:-www.backskill.com}
+      APEX_HOST: ${APEX_HOST:-backskill.com}
+    volumes:
+      - ./deploy/${CADDYFILE:-Caddyfile}:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  leads:
+  caddy_data:
+  caddy_config:

@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recruiting SEO Teardown</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: an analyst's competitive teardown, scanned by founders and a growth team
+   IDEA a newspaper graphics-desk dossier: finding first, ruled tables, one green signal
+   PICTURE stacked bars of every indexed URL per competitor, split by page type, with languages
+   COLOUR white ground, ink #0b0b10, signal green band behind the main figure, mist panels; night #07130d
+   TYPE Space Grotesk 500/700 display + Inter text
+   LAYOUT title full width, green band with figure + key numbers beneath; phone stacks title, figure, numbers */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#07130d);--ink:light-dark(#0b0b10,#e8f3ed);--mute:light-dark(#4b5058,#a3b8ad);--rule:light-dark(#e2e5e9,#1e352a);--mist:light-dark(#eafaf2,#0c2118);--green:light-dark(#00a862,#2fd08a);--band:light-dark(#00a862,#0d4a2f);--onband:light-dark(#05140d,#e8f3ed);--blue:light-dark(#1d4ed8,#7aa2ff);--yel:light-dark(#f2b100,#ffd04d);--grey:light-dark(#98a1ab,#6f7d76);--pale:light-dark(#d5dae0,#33463d);--red:light-dark(#c2261b,#ff8a7a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,4.2vw,50px);max-width:34ch}
+h2{font-size:clamp(24px,2.8vw,34px);margin-bottom:14px;max-width:34ch}
+h3{font-size:19px;font-weight:500;margin-bottom:6px}
+p{margin:0 0 12px;max-width:72ch}
+.lede{font-size:18px;color:var(--mute);margin-top:16px;max-width:96ch}
+a{color:inherit;text-decoration-color:var(--green);text-underline-offset:3px}
+.top{padding-bottom:28px}
+.meta{font-size:14px;color:var(--mute);margin-top:14px}
+.green{background:var(--band);color:var(--onband)}
+.fighead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px 24px;margin-bottom:12px}
+.fighead h2{margin:0;font-size:clamp(20px,2.2vw,26px)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px}
+.legend i{display:inline-block;width:13px;height:13px;border-radius:2px;margin-right:6px;vertical-align:-1px;outline:2px solid var(--bg)}
+.panel{background:var(--bg);color:var(--ink);border-radius:10px;padding:18px clamp(12px,2vw,24px)}
+.row{display:grid;grid-template-columns:minmax(0,9.5em) 5.5em minmax(0,1fr) minmax(0,10em);gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--rule)}
+.row:last-child{border-bottom:0}
+.row.h{font-size:13px;color:var(--mute);padding-top:0}
+.nm{font-weight:600}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar{display:flex;height:22px;border-radius:3px;overflow:hidden;background:var(--rule)}
+.bar span{display:block;height:100%}
+.lg{font-size:13px;color:var(--mute)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:14px 24px;margin-top:22px}
+.kpis b{display:block;font:700 clamp(28px,3.4vw,40px)/1 "Space Grotesk",sans-serif;letter-spacing:-.02em}
+.kpis span{font-size:14px}
+nav.scroll{position:relative;display:flex;gap:4px 18px;flex-wrap:nowrap;overflow-x:auto;padding:12px max(5vw,16px);border-bottom:1px solid var(--rule);background:var(--bg);font-size:14px;z-index:5}
+nav.scroll a{flex:none;text-decoration:none;color:var(--mute);padding:8px 0}
+nav.scroll a:hover,nav.scroll a:focus-visible{color:var(--ink);text-decoration:underline;text-decoration-color:var(--green)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0}}
+section{border-bottom:1px solid var(--rule)}
+.alt{background:var(--mist)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22em),1fr));gap:18px 28px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,34em),1fr));gap:16px}
+.card{border:1px solid var(--rule);border-radius:10px;padding:18px 20px;background:var(--bg)}
+.card h3 small{font:400 14px Inter,sans-serif;color:var(--mute);margin-left:6px}
+dl{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:6px 14px;margin:10px 0 0;font-size:15px}
+dt{color:var(--mute)}dd{margin:0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{font-weight:600;text-align:left;font-size:13px;color:var(--mute);border-bottom:1px solid var(--ink);padding:8px 10px;vertical-align:bottom}
+td{border-bottom:1px solid var(--rule);padding:9px 10px;vertical-align:top}
+td.c,th.c{text-align:center}
+.dot{font-size:18px;line-height:1}
+.g{color:var(--green)}.r{color:var(--red)}.m{color:var(--mute)}
+.tag{display:inline-block;font-size:12.5px;border:1px solid var(--rule);border-radius:99px;padding:1px 8px;margin:2px 4px 2px 0;white-space:nowrap}
+ul,ol{padding-left:1.2em;margin:0 0 12px}li{margin-bottom:6px;max-width:72ch}
+pre{background:var(--mist);border-radius:8px;padding:16px;font:13.5px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-x:auto;margin:0}
+.alt pre{background:var(--bg)}
+.callout{border-left:4px solid var(--green);padding:4px 0 4px 16px;margin:14px 0}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13em),1fr));gap:0;margin:18px 0 6px;counter-reset:st}
+.flow div{position:relative;padding:14px 14px 14px 0;border-top:6px solid var(--green)}
+.flow div::before{counter-increment:st;content:counter(st);position:absolute;top:-15px;left:0;width:24px;height:24px;border-radius:50%;background:var(--bg);border:3px solid var(--green);font:700 12px/18px "Space Grotesk",sans-serif;text-align:center}
+.flow b{display:block;font-family:"Space Grotesk",sans-serif;margin:6px 0 2px}
+.flow span{font-size:14px;color:var(--mute)}
+.small{font-size:14px;color:var(--mute)}
+footer{padding-bottom:48px}
+@media(max-width:760px){.row{grid-template-columns:minmax(0,1fr) 4.5em;row-gap:6px}.row .bar{grid-column:1/-1}.row .lg{grid-column:1/-1}.row.h{display:none}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);text-align:left;flex:none;max-width:45%}dl{grid-template-columns:1fr}dt{margin-top:6px}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').tHead?.rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band top"><div class="in">
+<h1>Seven recruiters, one open lane: nobody answers employers’ hard questions at scale, and nobody replies in under a minute</h1>
+<p class="lede">I read every sitemap URL and a sample of 67 pages from seven international staffing competitors. Two have scale (Moving2Europe, Carelend), two are strong on search for AI assistants (Stafflab, Charkos), and none uses AI-driven lead capture. That leaves room for a care-first recruiter whose content answers cost, recognition and timeline questions, and whose voice and chat concierge picks up every inquiry immediately.</p>
+<p class="meta">Data pulled 3 Dec 2026 from live sitemaps, robots.txt, llms.txt and page HTML. No traffic or ranking data was used (see Method).</p>
+</div></header>
+
+<section class="band green" id="figure"><div class="in">
+<div class="fighead"><h2>Where each competitor’s indexed pages go</h2>
+<div class="legend" id="legend"></div></div>
+<div class="panel" id="chart" role="img" aria-label="Stacked bars of URL composition per competitor"></div>
+<div class="kpis">
+<div><b>4,877</b><span>sitemap URLs analysed across 7 sites</span></div>
+<div><b>81%</b><span>of Moving2Europe’s 3,371 URLs are templated country × role pages</span></div>
+<div><b>2 of 7</b><span>publish a curated llms.txt (Stafflab, Charkos)</span></div>
+<div><b>1 of 7</b><span>publishes prices (Stafflab, from €32/h)</span></div>
+<div><b>0 of 7</b><span>run an AI chat or voice agent for lead capture</span></div>
+</div>
+</div></section>
+
+<nav class="scroll" aria-label="Sections">
+<a href="#summary">Summary</a><a href="#teardown">Competitors</a><a href="#titles">Titles &amp; meta</a><a href="#topics">Topics</a><a href="#localization">Localization</a><a href="#personas">Personas</a><a href="#gaps">Gaps</a><a href="#architecture">Architecture</a><a href="#aiops">AI operations</a><a href="#roadmap">90 days</a><a href="#method">Method</a>
+</nav>
+
+<section class="band" id="summary"><div class="in">
+<h2>What to take from this</h2>
+<div class="cols">
+<div>
+<h3>The market</h3>
+<ul>
+<li><b>Five of seven are German healthcare recruiters</b> selling one product: a nurse with B2 German who is on track for recognition. India is crowded: Indocare, Charkos, TalentOrange (Trivandrum school) and Carelend all recruit there.</li>
+<li><b>Two outliers show the extremes.</b> Stafflab (Benelux kitchen staff on EU posting) runs the tightest commercial SEO, with prices in its titles. Moving2Europe (Warsaw immigration consultancy) runs 3,371 thin programmatic pages.</li>
+<li><b>Decision-stage content wins.</b> Charkos’s 15 posts each answer one buying question (cost, refinancing, Triple Win vs agency, recognition) under question-style H2s with FAQ schema. That is the format AI assistants cite.</li>
+</ul>
+</div>
+<div>
+<h3>The opening for you</h3>
+<ul>
+<li><b>Own the employer’s decision questions</b>: cost with real ranges, refinancing rules for each German state, recognition by authority and profession, timelines from your own cases.</li>
+<li><b>Treat speed and transparency as the product</b>: answer in 60 seconds day and night, then give employers a live status page per candidate. AI runs this behind the scenes, and the site sells the outcome, not “AI”.</li>
+<li><b>Build programmatic pages from unique data, not templates</b>: profession × source country, and recognition × German state, fed by your case data. Avoid Moving2Europe’s pattern of empty-H1 pages.</li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section class="band alt" id="teardown"><div class="in">
+<h2>Competitor teardown: positioning, structure, search and AI readiness</h2>
+<p class="small">Counts come from sitemaps. “Search signals for AI” covers schema, llms.txt and robots rules. None of the seven blocks AI crawlers in robots.txt.</p>
+<div class="cards" id="cards"></div>
+</div></section>
+
+<section class="band" id="titles"><div class="in">
+<h2>SEO titles and descriptions: the winners put the buyer’s criteria and a number in the title</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Site</th><th>Page</th><th>Title tag</th><th>Meta description</th><th>Verdict</th></tr></thead>
+<tbody id="ttl"></tbody></table></div>
+<div class="cols" style="margin-top:22px">
+<div><h3>Formulas worth copying</h3>
+<ul>
+<li><b>[Role] + [place]: [price or timeline] | Brand</b>, as in Stafflab’s “Kok inhuren in Nederland: vanaf €38/uur”. One price point in the title lifts click-through and gives AI answers a citable fact.</li>
+<li><b>[Role] aus [country] + [buyer criterion]</b>, as in Charkos’s “Pflegekräfte aus Indien mit B2” and TalentOrange’s “Pflegefachkräfte aus dem Ausland: B2, Visum &amp; Anerkennung”.</li>
+<li><b>Question titles for guides</b>, as in “Was kostet die Anwerbung einer Pflegekraft aus dem Ausland?”, which matches how buyers phrase prompts to ChatGPT and Perplexity.</li>
+</ul></div>
+<div><h3>Mistakes to avoid</h3>
+<ul>
+<li>Brand-first titles with no keyword (Globogate: “GLOBOGATE | Für Arbeitgeber”) and slogans as descriptions (“Lokale Partner*innen. Globaler Erfolg.”).</li>
+<li>Descriptions hard-cut mid-word in the source HTML (TalentOrange: “…pünktliche Einreise, hohe”), and news posts with dates in titles and no description at all.</li>
+<li>Empty H1s on templated pages and a home title that undersells the business (Moving2Europe: “Immigration and Visa Consultants in Poland”).</li>
+</ul></div>
+</div>
+</div></section>
+
+<section class="band alt" id="topics"><div class="in">
+<h2>Topic coverage: cost, recognition and integration are contested; tools and data are almost empty</h2>
+<p class="small">● strong, dedicated pages · ◐ partial or a single page · ○ none found. None of the sites exposes blog categories or tags. Taxonomy lives entirely in URL folders.</p>
+<div class="scroll"><table id="mx"><thead><tr><th>Topic cluster</th><th class="c">TalentOrange</th><th class="c">Stafflab</th><th class="c">Indocare</th><th class="c">Globogate</th><th class="c">Carelend</th><th class="c">Charkos</th><th class="c">Moving2Europe</th><th>Opening for you</th></tr></thead><tbody></tbody></table></div>
+<h3 style="margin-top:24px">Post types and recurring blog themes</h3>
+<div class="cols">
+<div><p><b>TalentOrange</b> (36 news posts × 4 languages): placement stories by country and employer (“Aus Kolumbien nach Wiesbaden”, “Erste Pflegefachkräfte aus Myanmar”), policy explainers (GKV-Reform, B2 certificates, recognition compared), quality seal, company milestones (“400 Einreisen in 2024”). Custom post types: person (308 team URLs), job offer (8).</p>
+<p><b>Stafflab</b> (21 to 22 posts per market, rewritten for each one): true cost of a chef, posting compliance (A1, Limosa, WagwEU, ITM), reverse-charge VAT, seasonal planning, chef shortage, agency vs in-house ROI, opening checklists.</p></div>
+<div><p><b>Carelend</b> (129 support articles × 3 languages): life in Germany (insurance, tax, Elterngeld, naturalisation, family reunification), visa types, recognition, one article per German state. Plus a 10-category FAQ centre, a resource library on costs and §75 SGB XI refinancing, and 8 success stories.</p>
+<p><b>Charkos</b> (15 posts): costs, refinancing through the Pflegesatz, Triple Win vs private agency, the accelerated skilled-worker procedure, recognition, B2 on the ward, the first 100 days, India for skilled trades, students.</p>
+<p><b>Moving2Europe</b> (28 blog, 174 news, 322 “overseas jobs”): “Top 10 most in-demand jobs in [country]”, work-permit how-tos, visa scandals and rule changes. 99 news posts landed in May 2025 alone.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="localization"><div class="in">
+<h2>Localization: Stafflab localizes by market, everyone else translates, and only two serve candidates in their own language</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Site</th><th>Languages</th><th>URL scheme</th><th>hreflang</th><th>What stands out</th></tr></thead><tbody id="loc"></tbody></table></div>
+<div class="callout"><p><b>Lesson for the architecture:</b> employer pages and candidate pages serve different people, so they are separate trees, not translations of each other. Translate employer pages only where employers read that language (DE, EN; later de-AT and de-CH). Write candidate pages natively in each source language. Link hreflang only between true equivalents.</p></div>
+</div></section>
+
+<section class="band alt" id="personas"><div class="in">
+<h2>Personas: 17 across the seven sites, clustering into five buyers and one candidate type</h2>
+<p class="small">Inferred from page targeting, H1/H2 copy, CTAs and language versions, not from interviews. Validate each persona with 5 to 10 calls before building content for it.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Persona</th><th>Site</th><th>Role and organisation</th><th>Job to be done</th><th>Pains and objections</th><th>Content that converts</th><th>Lang</th><th>CTA</th></tr></thead><tbody id="per"></tbody></table></div>
+<h3 style="margin-top:26px">Side by side: who each site is built for</h3>
+<div class="scroll"><table id="pcmp"><thead><tr><th>Persona cluster</th><th class="c">TalentOrange</th><th class="c">Stafflab</th><th class="c">Indocare</th><th class="c">Globogate</th><th class="c">Carelend</th><th class="c">Charkos</th><th class="c">Moving2Europe</th></tr></thead><tbody></tbody></table></div>
+<p class="small" style="margin-top:10px">Underserved by everyone: home-care services (ambulante Pflege), disability-support operators (Eingliederungshilfe), and public-hospital procurement teams running tenders.</p>
+</div></section>
+
+<section class="band" id="gaps"><div class="in">
+<h2>Ten gaps a new entrant can take</h2>
+<div class="cols" id="gapl"></div>
+</div></section>
+
+<section class="band alt" id="architecture"><div class="in">
+<h2>Proposed SEO and GEO content architecture</h2>
+<p>Positioning on the page: speed, certainty and transparency (“Antwort in 60 Sekunden, Status jederzeit live, Kosten vorab”). AI is how you deliver that, not what you sell. Start with healthcare in Germany, where demand and refinancing are strongest. Then add drivers, skilled trades and hospitality, and Austria and Switzerland as market folders, following Stafflab’s market-localization model.</p>
+<div class="cols">
+<div><h3>Site tree</h3>
+<pre>/                                  employer home (de)
+/fachkraefte/{beruf}/              Pflegefachkraft, Pflegeassistenz, OTA, ATA,
+                                   Hebamme, Physiotherapie, Erzieher, HEP …
+/fachkraefte/{beruf}/aus-{land}/   only where you actively recruit
+/einrichtungen/{typ}/              Krankenhaus, stationäre Altenpflege,
+                                   ambulanter Pflegedienst, Reha,
+                                   Eingliederungshilfe, Kita-Träger
+/anerkennung/                      hub + /{bundesland}/ + /{bundesland}/{beruf}/
+/kosten/                           price ranges, what is included, guarantee
+/kosten/refinanzierung/{bundesland}/   §75 SGB XI rules per state
+/tools/                            Kostenrechner · Anerkennungs-Check ·
+                                   Zeitplan · Leasing vs. Recruiting
+/wissen/{cluster}/{artikel}/       Ablauf, Visa, Sprache, Integration, Vergleiche
+/lexikon/{begriff}/                Defizitbescheid, Kenntnisprüfung …
+/daten/                            Anerkennungs-Monitor, Zeit bis Einsatz,
+                                   Bleibequote (quarterly, from own cases)
+/referenzen/{kunde}/               case studies with numbers
+/faire-anwerbung/  /ueber-uns/  /beschwerde/
+/en/…                              employer core in English (hreflang pairs)
+/at/  /ch/                         phase 3: local law (Nostrifikation, SRK)
+/work-in-germany/                  candidate hub (en)
+/{es|pt|hi|ml|ar|tl|uz|id|vi}/…    candidate hubs, native-language content
+/jobs/{id}/                        real openings, JobPosting schema</pre></div>
+<div><h3>Rules that keep it clean</h3>
+<ul>
+<li><b>Programmatic only with unique data.</b> A recognition × state page carries the authority, fees, real processing times from your cases, exam dates and course providers. If the data cell is empty, the page does not exist.</li>
+<li><b>Start with about 120 URLs and stay under about 600 in year one.</b> Moving2Europe proves that templated scale does not create authority.</li>
+<li><b>Hub and spoke linking.</b> Every profession × country page links to recognition for each state, the cost tool and two guides. Every guide ends in a tool and the concierge.</li>
+<li><b>One source of truth.</b> The facts the voice agent answers from are the same facts the pages publish, kept as structured fields with a “Stand: [Monat Jahr]” date.</li>
+<li><b>No team-profile index bloat</b> (TalentOrange has 308 person URLs). Keep team pages to authors with credentials, who are useful as E-E-A-T entities.</li>
+</ul></div>
+</div>
+<h3 style="margin-top:24px">Page types</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Page type</th><th>URL pattern</th><th>Title template (≤ 60 chars)</th><th>Persona</th><th>Schema</th><th>Unique data</th><th>Count, phase 1 → year 1</th></tr></thead><tbody id="pt"></tbody></table></div>
+<div class="cols" style="margin-top:24px">
+<div><h3>Meta description pattern</h3>
+<p>Write fact-dense descriptions under 155 characters, in the Stafflab style, so a snippet can stand alone as an answer:</p>
+<pre>Pflegefachkräfte aus {Land} mit B2: Start {n} Monate nach
+Zusage, Anerkennung begleitet, Kosten ab {x} € refinanzierbar.
+Bedarf in 3 Minuten klären.</pre></div>
+<div><h3>GEO playbook for being cited by AI assistants</h3>
+<ul>
+<li>Open every question H2 with a 40 to 60 word answer that includes a number and its source (BAMF, anerkennung-in-deutschland.de, gesetze-im-internet.de).</li>
+<li>Publish llms.txt plus llms-full.txt with prices, timelines, process, markets and guarantees, updated monthly. Copy Stafflab’s level of detail, not Moving2Europe’s blank template.</li>
+<li>Use schema: EmploymentAgency, Service + Offer (price range), FAQPage, Article with a credentialed Person author, DefinedTerm for the glossary, Dataset for /daten, JobPosting.</li>
+<li>Build third-party entity signals, since assistants quote others: the quality-seal registry, BVIFG membership, trade press, kununu and Google reviews, Wikidata.</li>
+<li>Allow OAI-SearchBot, PerplexityBot, ClaudeBot and Googlebot. Track a monthly panel of about 50 buyer prompts across ChatGPT, Perplexity, Gemini and AI Overviews.</li>
+</ul></div>
+</div>
+</div></section>
+
+<section class="band" id="aiops"><div class="in">
+<h2>Re-engineering the process: AI handles throughput, people make the selection and relationship calls</h2>
+<p>The industry runs on email, phone calls during office hours and spreadsheets. The redesign is end to end, and each stage feeds data back into content.</p>
+<div class="flow">
+<div><b>Demand sensing</b><span>Find facilities with open nursing roles</span></div>
+<div><b>Reach and reply</b><span>Personalised outreach, 60-second answers</span></div>
+<div><b>Qualify and book</b><span>Voice and chat concierge, CRM summary</span></div>
+<div><b>Source and prepare</b><span>Multilingual pre-screen, document intake</span></div>
+<div><b>Recognition and visa</b><span>Case files assembled automatically, deadline tracking</span></div>
+<div><b>Arrive and stay</b><span>Companion agent, retention alerts</span></div>
+</div>
+<div class="scroll"><table class="stack"><thead><tr><th>Stage</th><th>Today in the industry</th><th>AI-first redesign</th><th>Human keeps</th><th>KPI</th></tr></thead><tbody id="ops"></tbody></table></div>
+<h3 style="margin-top:26px">Four agents to build first</h3>
+<div class="cards" id="agents"></div>
+<h3 style="margin-top:26px">Guardrails to design in, not bolt on</h3>
+<div class="cols">
+<ul>
+<li><b>EU AI Act, transparency (Art. 50):</b> voice and chat agents say they are AI at the start of every conversation.</li>
+<li><b>EU AI Act, high-risk (Annex III, employment):</b> systems that filter or evaluate candidates count as high-risk. Keep AI to logistics, communication and documents, and leave every selection decision to a person, with logging. Check the current application dates, since the EU’s Digital Omnibus proposed moving them.</li>
+<li><b>GDPR:</b> no solely automated decisions with significant effect (Art. 22), consent for call recording, EU-hosted voice and LLM vendors under a DPA, deletion schedules for candidate documents.</li>
+</ul>
+<ul>
+<li><b>UWG §7:</b> B2B cold calls require at least presumed consent, and marketing email requires consent. Use the outbound voice agent for callbacks and opted-in follow-ups, and keep first contact human or by letter and LinkedIn.</li>
+<li><b>Fair recruitment:</b> earn the “Faire Anwerbung Pflege Deutschland” seal (employer pays, no candidate fees). Check each source country against the WHO health-workforce safeguards list.</li>
+<li><b>Honest automation:</b> never invent testimonials, results or availability in generated content. Every number on the site traces to a dated source.</li>
+</ul>
+</div>
+</div></section>
+
+<section class="band alt" id="roadmap"><div class="in">
+<h2>First 90 days and the numbers to watch</h2>
+<div class="cols">
+<div><h3>Days 1 to 30: foundation</h3><ul><li>Domain, information architecture, about 30 core pages: home, 6 professions, 6 facility types, cost page, process, fair recruitment.</li><li>Schema, llms.txt, robots rules, Search Console and Bing Webmaster Tools.</li><li>Inbound voice and chat concierge live on site and phone, with CRM and calendar connected.</li><li>Baseline panel of 50 prompts for AI visibility.</li></ul></div>
+<div><h3>Days 31 to 60: depth</h3><ul><li>16 recognition × state hubs, plus nursing pages for the 5 largest states.</li><li>Profession × source-country pages for active corridors only.</li><li>Cost calculator and Anerkennungs-Check.</li><li>Warm outbound voice follow-up, and a pilot of demand-sensing lists on two states.</li></ul></div>
+<div><h3>Days 61 to 90: proof and reach</h3><ul><li>First quarterly report on /daten (anonymised processing times by state).</li><li>Candidate hubs in 3 source languages, plus JobPosting.</li><li>3 case studies with numbers, plus a push for trade press and directories.</li><li>Agent call transcripts mined for new FAQ and guide pages.</li></ul></div>
+</div>
+<div class="scroll" style="margin-top:12px"><table><thead><tr><th>KPI</th><th>Why it matters</th><th class="num">Target by day 90</th></tr></thead><tbody>
+<tr><td>Speed to lead</td><td>Competitors answer during office hours</td><td class="num">&lt; 60 s, 24/7</td></tr>
+<tr><td>Inquiry → first meeting booked</td><td>Shows whether the concierge qualifies well</td><td class="num">≥ 35%</td></tr>
+<tr><td>Non-brand organic sessions on decision pages</td><td>Cost, recognition and comparison intent</td><td class="num">baseline + trend</td></tr>
+<tr><td>AI share of voice in the 50-prompt panel</td><td>How often assistants name or cite you</td><td class="num">cited in ≥ 10%</td></tr>
+<tr><td>Contract → first working day</td><td>The product promise (Charkos claims 2 to 3 months)</td><td class="num">tracked per corridor</td></tr>
+<tr><td>12-month retention</td><td>The buyer’s real fear</td><td class="num">tracked from first cohort</td></tr>
+</tbody></table></div>
+</div></section>
+
+<footer class="band" id="method"><div class="in">
+<h2>Method and limits</h2>
+<p>Sitemaps fetched on 3 Dec 2026: talentorange.com (index with 4 children: 645 URLs), stafflab.eu/sitemap-eu.xml (188), indocare.de (index: 16), globogate.de (39), carelend.de (546, with hreflang alternates), charkos.eu (72) and moving2europe.eu (index with 6 children: 3,371). Every URL was classified by path into service, programmatic geo, knowledge, proof/about and legal. 67 representative pages were fetched to read titles, meta descriptions, H1/H2, html lang, hreflang, JSON-LD types, CTAs and tracking or chat scripts. robots.txt and llms.txt were checked for every domain.</p>
+<p class="small">Limits: no traffic, ranking or backlink data (no Semrush or Ahrefs access here). CMS detection is heuristic. Personas are inferred from on-page targeting. “None found” means not seen in the sitemap or the sampled pages. Legal points are orientation, not legal advice.</p>
+</div></footer>
+
+<script>
+{
+const C={service:'var(--green)',geo:'var(--blue)',knowledge:'var(--yel)',proof:'var(--grey)',legal:'var(--pale)'};
+const L={service:'Service & profession',geo:'Programmatic geo',knowledge:'Knowledge & news',proof:'Proof, about & team',legal:'Legal & contact'};
+const sites=[
+{n:'Moving2Europe',t:3371,langs:'EN',m:{service:79,geo:2740,knowledge:538,proof:10,legal:4}},
+{n:'TalentOrange',t:645,langs:'DE EN ES PT',m:{service:125,knowledge:146,proof:372,legal:2}},
+{n:'Carelend',t:546,langs:'DE EN AR',m:{service:18,geo:27,knowledge:453,proof:33,legal:15}},
+{n:'Stafflab',t:188,langs:'6 market-language pairs',m:{service:39,geo:24,knowledge:114,proof:6,legal:5}},
+{n:'Charkos',t:72,langs:'DE EN',m:{service:26,knowledge:32,proof:10,legal:4}},
+{n:'Globogate',t:39,langs:'DE EN',m:{service:12,knowledge:1,proof:18,legal:8}},
+{n:'Indocare',t:16,langs:'DE',m:{service:7,proof:6,legal:3}}];
+document.getElementById('legend').innerHTML=Object.keys(L).map(k=>`<span><i style="background:${C[k]}"></i>${L[k]}</span>`).join('');
+document.getElementById('chart').innerHTML='<div class="row h"><span>Site</span><span class="num">URLs</span><span>Share by page type</span><span>Languages</span></div>'+sites.map(s=>`<div class="row"><span class="nm">${s.n}</span><span class="num">${s.t.toLocaleString('en')}</span><div class="bar">${Object.keys(L).filter(k=>s.m[k]).map(k=>`<span title="${L[k]}: ${s.m[k]}" style="width:${(s.m[k]/s.t*100).toFixed(2)}%;background:${C[k]}"></span>`).join('')}</div><span class="lg">${s.langs}</span></div>`).join('');
+
+const cards=[
+['TalentOrange','talentorange.com',[['Positioning','“Internationale Fachkräfte, die bleiben”: market leader since 2012 in health and education. Own language schools in Bogotá, São Paulo and Trivandrum, a nursing school, a dormitory and a campus in Germany.'],['Sources','19 countries (Brazil, Colombia, Mexico, Vietnam, Myanmar, India, Kenya, Namibia, Tunisia, Morocco …)'],['Structure','645 URLs = 161 to 163 per language × 4. 20 profession pages for employers (Pflege, OTA, ATA, Hebamme, Erzieher, Sozialpädagoge …), 10 candidate pages, 36 news posts, 78 team profiles'],['Titles','Strong on profession pages, weak on news (“News // 20.07.2026 // GKV-Reform”). Descriptions cut mid-word, some missing'],['AI search signals','No JSON-LD found, no llms.txt, homepage carries only an x-default hreflang'],['Lead capture','“Book online”, message form, newsletter, video testimonials'],['Freshness','News published monthly through Sept 2026; no lastmod in the sitemap']]],
+['Stafflab','stafflab.eu',[['Positioning','Benelux kitchen staff on EU posting. A Polish legal employer, one contract, 0% VAT via reverse charge, from 1 month. Sister brands restolab.eu and stafflab.se'],['Markets','NL, BE (NL/FR), LU (FR/DE), with hreflang pointing to DK, NO, SE and PL sites'],['Structure','188 URLs: home and pricing per market, role pages (kok, sous-chef, chef-kok, afwasser), 8 Belgian city pages, 8 Dutch, 2 Luxembourg, and 21 to 22 market-specific posts per language'],['Titles','The best in the set: “Horecapersoneel Amsterdam: koks vanaf €38/uur”. Descriptions packed with facts'],['AI search signals','Rich schema (EmploymentAgency, Offer, UnitPriceSpecification, FAQPage, Service), plus llms.txt and llms-full.txt with full rate cards'],['Lead capture','“Personeel aanvragen”, quote request, public pricing tables'],['Freshness','All URLs modified 9 to 20 Nov 2026']]],
+['Indocare','indocare.de',[['Positioning','Fair, personal recruitment of nurses from India (the name suggests Indonesia, the content says India) through its own academy in India. Thuringia network (THAFF delegation trip)'],['Structure','16 URLs, all German: employer section (process, why international, success story), nurses and academy, fair recruitment with a complaints procedure, other fields (IT, production)'],['Titles','Generic and brandless (“Internationale Pflegekräfte für Ihre Einrichtung”). No blog, no profession or country pages'],['AI search signals','WordPress, Yoast schema graph, Yoast-generated llms.txt. hreflang declares EN, but the sitemap lists no EN URLs'],['Lead capture','Phone link, contact form, “Jetzt unverbindlich anfragen”'],['Freshness','Pages modified Jun to Jul 2026']]],
+['Globogate','globogate.de',[['Positioning','“Nursing Tomorrow”: clinic-focused recruitment from Colombia, Uzbekistan (German Medical Academy, backed by the Uzbek government) and the Philippines. 5,000+ nurses'],['Structure','39 URLs in DE/EN: employers, nurses (routes to separate country sites), process, Discover app (invite-only), annual Integrationsbarometer since 2021, many ethics pages'],['Titles','Brand-first and keyword-free (“GLOBOGATE | Vorgehen”). Slogan descriptions, abstract H1s'],['AI search signals','Next.js and Sanity. No hreflang, no JSON-LD found, /llms.txt returns an HTML page'],['Lead capture','Forms, app invitation request. Strongest asset: its own research survey'],['Freshness','Sitemap lastmod is the generation date (3 Dec 2026), so it carries no signal']]],
+['Carelend','carelend.de',[['Positioning','A single contact for nurse recruitment, recognition and integration. RAL fair recruitment. Offices in Egypt (Cairo, Alexandria, Minia)'],['Sources','Egypt, India, Iran, Iraq, Lebanon, Morocco, Pakistan, Tunisia, UAE: one page each'],['Structure','546 URLs = 182 × DE/EN/AR. Support centre with 129 articles (visa, recognition, social insurance, a page per German state), FAQ centre with 10 categories, resource library (costs, §75 SGB XI), 8 success stories, Bewerbungscheck'],['Titles','Clean “[Keyword] | CareLend”. Support-centre slugs stay German in EN and AR'],['AI search signals','Full hreflang incl. x-default in sitemap and HTML. Schema limited to Organization and Breadcrumb, with no FAQPage markup on the FAQ centre. No llms.txt'],['Lead capture','WhatsApp, phone, eligibility check, “Personalbedarf besprechen”'],['Freshness','Updated Sep 2025 to Nov 2026']]],
+['Charkos','charkos.eu',[['Positioning','A joint venture of WTE Group (Hamburg) and Charkos Global (India). India only: B2 before the interview, 2 to 3 months from commitment to the first working day, “99% still employed”, payment only after the employer decides'],['Verticals','Nurses, physiotherapy, MTR, MTL, Kita educators, truck drivers, trades, automotive mechatronics, logistics, hospitality, apprentices, university applicants'],['Structure','72 URLs = 36 DE + /en mirror. 13 vertical pages, 15 decision-stage posts, an author page, the WTE Companion app for arrival'],['Titles','Benefit H1s (“Pflegekräfte mit B2. In drei Monaten in Ihrem Team.”), question titles on posts'],['AI search signals','BlogPosting + FAQPage + Person author, FAQPage on service pages, curated llms.txt naming the audience'],['Lead capture','“Gespräch anfragen” form, pilot offers (“3 bis 4 Fahrer”)'],['Freshness','All URLs modified 29 Nov to 2 Dec 2026']]],
+['Moving2Europe','moving2europe.eu',[['Positioning','A Warsaw immigration and visa consultancy (M2S Group) for candidates, with an employer platform bolted on. Claims to have advised 1 million people'],['Markets','45 European destination countries, English only'],['Structure','3,371 URLs: 116 roles × country “industries” pages (1,565), jobs/work by country and region, work-permit / recruitment-agency / immigration-consultant pages per country (about 46 each), visa, study, 174 news, 322 overseas-jobs, 28 blog'],['Titles','Templated (“Netherlands Top Welder Recruitment Experts”). Most sampled pages have an empty H1. Pages of 7,000 to 8,600 words'],['AI search signals','Speakable, FAQPage and NewsArticle schema, but llms.txt is an unfilled template (“One paragraph: who we are…”)'],['Lead capture','“Book appointment”, employer and partner registration, phone, WhatsApp'],['Freshness','News bursts (99 posts in May 2025), then quiet; overseas-jobs updated through Dec 2026']]]];
+document.getElementById('cards').innerHTML=cards.map(([n,d,rows])=>`<article class="card"><h3>${n}<small>${d}</small></h3><dl>${rows.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl></article>`).join('');
+
+const T=[
+['Stafflab','City page, NL','Horecapersoneel Amsterdam: koks vanaf €38/uur | Stafflab','Koks vanaf €38/uur all-in in Amsterdam via EU-detachering. 0% btw, WagwEU inbegrepen, vanaf 1 maand. Start binnen 1-3 weken.','g','Best in set: price, place, compliance, speed'],
+['Stafflab','Pricing, NL','Kok inhuren prijs 2026: tarieven per uur | Stafflab','Kok inhuren prijs 2026 per uur, per dag en per maand: koks €38, sous-chefs €46, chef-koks €52/uur all-in. 0% btw (verlegd), minimum 1 maand.','g','Targets “prijs” queries head-on'],
+['Charkos','Service','Pflegekräfte aus Indien mit B2 | Charkos Europe','Pflegekräfte mit B2 vor dem Auswahlgespräch. Arbeitsbeginn zwei bis drei Monate nach Ihrer Zusage, Anerkennung begleitet.','g','Criterion plus timeline'],
+['Charkos','Blog','Was kostet die Anwerbung einer Pflegekraft aus dem Ausland?','Welche Kosten bei der Anwerbung einer Pflegekraft aus dem Ausland entstehen, wer sie trägt, wie Vermittler abrechnen und wie Sie sie refinanzieren.','g','A question title that matches how buyers prompt'],
+['TalentOrange','Profession','Pflegefachkräfte aus dem Ausland: B2, Visum & Anerkennung - TalentOrange','Gewinnen Sie internationale Pflegefachkräfte mit Deutsch B2. Wir sorgen für Sprachkurs, Visum und Berufsanerkennung – pünktliche Einreise, hohe','m','Good title; description cut mid-word in source'],
+['TalentOrange','News','News // 20.07.2026 // GKV-Reform - TalentOrange','(none)','r','Date in title, no description, German slug on EN/ES/PT'],
+['Carelend','Source country','Pflegefachkräfte aus Ägypten gewinnen | CareLend','CareLend begleitet Arbeitgeber bei der Rekrutierung von Pflegefachkräften aus Ägypten. Besprechen Sie Auswahl, Vorbereitung und Anerkennungsweg.','g','Clean keyword-first pattern'],
+['Carelend','Support article','Blaue Karte EU: Voraussetzungen und Einordnung | CareLend','Für wen die Blaue Karte EU infrage kommen kann und welche Rolle Qualifikation, Arbeitsangebot und Gehalt spielen. Mit Verweis auf aktuelle Behördeninfos.','g','Informational, cites authorities'],
+['Indocare','Employer','Fachkräftemangel lösen dank internationaler Pflegekräfte bei Indocare','Gewinnen Sie qualifizierte internationale Pflegefachkräfte für Ihre Einrichtung. Indocare begleitet Sie von der Auswahl bis zur Integration.','m','Problem-led but generic, no proof'],
+['Globogate','Employer','GLOBOGATE | Für Arbeitgeber','Lokale Partner*innen. Globaler Erfolg.','r','No keyword, slogan description'],
+['Moving2Europe','Industry × country','Netherlands Top Welder Recruitment Experts | Moving2Europe.eu','Hire certified welders in the Netherlands with Moving2Europe.eu. We provide skilled MIG, TIG, and fabrication welders for construction, industrial, and manufacturing projects…','m','Templated, empty H1, duplicated across 46 countries'],
+['Moving2Europe','Visa guide','Germany Job Seeker Visa & Opportunity Card | Moving2Europe','Germany’s Job Seeker Visa is now the Opportunity Card. Moving2Europe.eu explains Section 20a, the points system, funds, documents and how to apply.','g','Strong informational title for candidates']];
+const V={g:'<span class="g">●</span> ',m:'<span class="m">◐</span> ',r:'<span class="r">●</span> '};
+document.getElementById('ttl').innerHTML=T.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td class="small">${r[3]}</td><td>${V[r[4]]}${r[5]}</td></tr>`).join('');
+
+const D={2:'<span class="dot g">●</span>',1:'<span class="dot g">◐</span>',0:'<span class="dot m">○</span>'};
+const M=[
+['Profession / role service pages',[2,2,1,0,1,2,2],'Table stakes; add facility-type pages too'],
+['Source-country pages',[1,0,0,1,2,1,0],'Only for real corridors, with local partner proof'],
+['City / state / destination geo',[0,2,0,0,1,0,2],'Recognition and refinancing by German state'],
+['Cost, pricing, refinancing',[0,2,0,0,2,2,1],'Publish ranges plus a calculator; nobody in care does'],
+['Recognition (Kenntnisprüfung, Anpassungslehrgang)',[2,0,0,0,2,2,1],'Per authority, with real processing times'],
+['Visa and immigration / posting compliance',[1,2,0,0,2,2,2],'Visa routes (§18a, §18b, §16d, §81a) as decision trees'],
+['Language and B2',[2,0,1,1,1,2,1],'Ward-language proof: sample interviews, audio'],
+['Fair recruitment and ethics',[2,0,2,2,2,2,0],'Required for trust; quality seal from day one'],
+['Integration and retention',[2,1,1,2,2,2,0],'Retention data published quarterly'],
+['Market, policy and news',[2,2,0,1,1,1,2],'Policy explainers only, no news churn'],
+['Case studies with numbers',[2,0,1,0,2,1,1],'Time to start, recognition time, retention'],
+['Candidate guides in own language',[2,0,0,1,2,0,2],'Malayalam, Hindi, Tagalog, Uzbek, Indonesian, Vietnamese'],
+['Interactive tools',[0,0,0,1,2,0,0],'Cost, timeline and recognition checkers'],
+['Structured FAQ',[2,2,1,0,2,2,2],'FAQ answers shared with the voice agent'],
+['Original research / data',[0,0,0,1,0,0,0],'Quarterly data hub, Dataset schema']];
+document.querySelector('#mx tbody').innerHTML=M.map(r=>`<tr><td>${r[0]}</td>${r[1].map(v=>`<td class="c">${D[v]}</td>`).join('')}<td class="small">${r[2]}</td></tr>`).join('');
+
+const LO=[
+['TalentOrange','DE (root), EN, ES, PT','Subfolders /en/ /es/ /pt/','Inner pages yes; homepage only x-default','Employer pages also translated into ES/PT, where employers do not read. Blog slugs stay German in every language. ES candidate page lacks a description'],
+['Stafflab','nl-NL, nl-BE, fr-BE, fr-LU, de-LU, EN','Country/language folders /nl/ /be/nl/ /lu/de/','Regional codes plus cross-domain DK, NO, SE, PL','Real market localization: local law per country (Limosa, WagwEU, ITM), local prices (LU €42 vs NL/BE €38), local city pages'],
+['Indocare','DE (EN declared)','Root only','Declares de/en','The EN version is not in the sitemap'],
+['Globogate','DE, EN','/de/ /en/','None','Candidate languages live on separate country websites'],
+['Carelend','DE, EN, AR','/de/ /en/ /ar/','Full set incl. x-default in sitemap and HTML','Arabic RTL for candidates from MENA. German-derived slugs in EN/AR support articles'],
+['Charkos','DE (root), EN','Root plus /en/','de-DE, en, x-default','States openly that the site is for employers, not candidates'],
+['Moving2Europe','EN only','Single language','None','English for 45 destination countries and a global candidate base']];
+document.getElementById('loc').innerHTML=LO.map(r=>`<tr>${r.map((c,i)=>`<td>${i?c:'<b>'+c+'</b>'}</td>`).join('')}</tr>`).join('');
+
+const P=[
+['Clinic nursing director','TalentOrange','Pflegedirektorin, university hospital or large operator','Fill specialist wards (OTA, ATA, paediatrics, midwifery) with staff who stay','Lead time, ward language, recognition delays','Profession pages: B2 + visa + recognition, timeline, placement news','DE','Book online'],
+['Kita / social-sector HR','TalentOrange','HR at a Kita or social operator (e.g. DRK Kitas)','Recruit Erzieher and social pedagogues','Recognition of educators varies by state','Erzieher pages, “Erzieherinnen aus Kolumbien” stories','DE','Message form'],
+['Latin American nurse or educator','TalentOrange','Candidate in Brazil, Colombia, Mexico','A free route to a job in Germany','Cost, learning German, family','ES/PT programme pages, local German courses','ES PT','Apply now'],
+['Benelux restaurant owner','Stafflab','Owner or executive chef, Amsterdam, Antwerp, Luxembourg','Cooks in 1 to 3 weeks for the season','Chef shortage, total cost, posting compliance','City pages with prices, rate cards, true-cost posts','NL FR DE','Request staff'],
+['Hotel / catering ops lead','Stafflab','Operations manager opening a site','Build a kitchen team in two weeks','Speed, onboarding, VAT and paperwork','Opening checklists, multinational kitchen posts','EN + local','Request a quote'],
+['First-time care-home buyer','Indocare','Director of a small or mid-size care home, Thuringia','Try international hiring safely','Trust, fairness, personal support','Why international, process, values pages','DE','Ask without obligation / phone'],
+['Hospital group executive','Globogate','CEO or HR director of a hospital group','A strategic, compliant nurse pipeline','Reputation, integration success, ethics','Integrationsbarometer, principles, GMA Uzbekistan','DE','Contact / app invite'],
+['Nurse from Colombia, Uzbekistan, Philippines','Globogate','Candidate','Financial independence, long-term career abroad','Trust in the agency, support','Routed to country sites','EN + local','Country site'],
+['Care manager who needs clarity','Carelend','PDL or HR at a clinic or care facility','Understand recognition path, costs and funding before buying','Hidden costs, which compensation path, refinancing','FAQ centre (employer categories), costs and §75 SGB XI library, 9-step process','DE','Discuss staffing needs, WhatsApp'],
+['Arabic-speaking nurse','Carelend','Candidate from Egypt, Morocco, Tunisia, Iraq …','Know if they qualify, then settle in Germany','Eligibility, visa, family reunification, daily life','Bewerbungscheck, Arabic support centre','AR EN','Eligibility check'],
+['India-buying nursing director','Charkos','Pflegedirektion or home manager','B2 nurses within 3 months, pay only on decision','Cost, refinancing, Triple Win vs agency, retention','Cost and comparison posts with FAQ','DE','Request a call'],
+['Fleet manager','Charkos','Haulage company or public transport operator','Own drivers in 8 to 9 months with a funded course','Licence conversion, language, risk','Driver page, pilot of 3 to 4 drivers','DE','Request a call'],
+['SME owner in trades or logistics','Charkos','Trades, logistics, hospitality, automotive','Apprentices and skilled staff from India','Training effort, housing','Vertical pages, apprentice page','DE','Request a call'],
+['University international office','Charkos','International admissions team','Few, pre-vetted applicants','Application flood, drop-outs','Students page','DE EN','Become a partner'],
+['Blue-collar job seeker','Moving2Europe','Candidate from South Asia, Africa, CIS','A work permit and job in Europe','Visa rules, scams, costs','Work-permit guides, “Top 10 jobs” lists, visa news','EN','Book appointment'],
+['European SME employer','Moving2Europe','Welding, warehouse, construction, trucking','Foreign workers fast','Speed, legality','Industry × country pages, employer platform','EN','Register as employer'],
+['Partner agency / university','Moving2Europe','Recruitment agency or university','Access to the platform and its pipeline','Lead quality','Platform pages','EN','Register']];
+document.getElementById('per').innerHTML=P.map(r=>`<tr>${r.map((c,i)=>`<td>${i?c:'<b>'+c+'</b>'}</td>`).join('')}</tr>`).join('');
+
+const PC=[
+['Hospital nursing leadership',[2,0,0,2,2,2,0]],
+['Long-term care home leadership',[2,0,2,0,2,2,0]],
+['Education / social operators',[2,0,0,0,0,1,0]],
+['Non-care SMEs (logistics, trades, hospitality)',[0,2,1,0,0,2,2]],
+['Universities and partners',[0,0,0,0,0,2,1]],
+['Candidates (own-language content)',[2,0,0,1,2,0,2]]];
+document.querySelector('#pcmp tbody').innerHTML=PC.map(r=>`<tr><td>${r[0]}</td>${r[1].map(v=>`<td class="c">${D[v]}</td>`).join('')}</tr>`).join('');
+
+const G=[
+['Prices in care recruitment','Only Stafflab publishes prices, and in hospitality. In care, Carelend and Charkos explain cost structures without figures. Publish ranges, the guarantee and a refinancing calculator.'],
+['Recognition by state and authority','Carelend has generic state articles. Nobody publishes authority-level processing times. Your own cases produce exactly that data.'],
+['Speed to lead','Forms, office-hours phones and WhatsApp. A 60-second voice and chat answer, 24/7, is a visible advantage that needs no “AI” label.'],
+['Home care and disability support','Nobody targets ambulante Pflege or Eingliederungshilfe, even though both have different needs (driving licence, solo shifts).'],
+['Search signals for AI assistants','4 of 7 have thin or no schema. Carelend’s FAQ centre has no FAQPage markup, Globogate’s titles have no keywords, and Moving2Europe’s llms.txt is a blank template.'],
+['Original data','Only Globogate runs research (one survey page). A quarterly data hub with Dataset schema becomes the source assistants cite.'],
+['Candidate-language content','Only TalentOrange (ES/PT) and Carelend (AR) write natively for candidates. Malayalam, Hindi, Tagalog, Uzbek, Indonesian and Vietnamese are open.'],
+['Employer transparency','Globogate’s Discover app is invite-only. A live status page per candidate (documents, visa, exam dates) is a selling point nobody shows.'],
+['Programmatic pages done well','Moving2Europe proves the demand for country × role queries but ships empty-H1 templates. The same intent served with unique data wins.'],
+['Source diversification','India is crowded (four competitors). Lead with corridors where you have proof, and pick ones not on the WHO safeguards list.']];
+document.getElementById('gapl').innerHTML=G.map((g,i)=>`<div><h3>${i+1}. ${g[0]}</h3><p>${g[1]}</p></div>`).join('');
+
+const PT=[
+['Profession','/fachkraefte/{beruf}/','Pflegefachkräfte aus dem Ausland: B2, Start in {n} Mon.','Care leadership','Service, Offer, FAQPage','Timelines, requirements','6 → 12'],
+['Profession × source','/fachkraefte/{beruf}/aus-{land}/','{Beruf} aus {Land} einstellen: B2, Kosten, Ablauf','Care leadership','Service, FAQPage','Corridor stats, partner school','8 → 30'],
+['Facility type','/einrichtungen/{typ}/','Pflegekräfte für ambulante Pflegedienste','Home or clinic leader','Service','Use-case fit, refinancing route','6 → 8'],
+['Recognition × state','/anerkennung/{bundesland}/{beruf}/','Anerkennung Pflege {Bundesland}: Stelle, Dauer, Kosten','PDL, HR','Article, FAQPage','Authority, fees, case processing times','16 → 60'],
+['Refinancing × state','/kosten/refinanzierung/{bundesland}/','Anwerbekosten refinanzieren in {Bundesland} (§75 SGB XI)','Care home leadership','Article, FAQPage','State rules, flat amounts','5 → 16'],
+['Tool','/tools/{tool}/','Kostenrechner: Pflegekraft aus dem Ausland','All buyers','WebApplication','Your price model','2 → 4'],
+['Guide / comparison','/wissen/{cluster}/{artikel}/','Triple Win oder Agentur? Vergleich 2027','All buyers','Article, FAQPage, Person','Your cases, cited law','15 → 60'],
+['Glossary','/lexikon/{begriff}/','Defizitbescheid: Bedeutung und nächste Schritte','PDL, HR','DefinedTerm','Plain-language definitions','20 → 60'],
+['Data report','/daten/{report}/','Anerkennungs-Monitor Q1 2027','Press, buyers, AI','Dataset, Article','Anonymised case data','1 → 4'],
+['Case study','/referenzen/{kunde}/','{Einrichtung}: 12 Pflegekräfte in 5 Monaten','Buyers','Article','Real numbers, with consent','3 → 12'],
+['Candidate hub','/{lang}/…','Trabajar como enfermera en Alemania','Candidates','Article, FAQPage, JobPosting','Native-language guides','20 → 150'],
+['Job','/jobs/{id}/','Pflegefachkraft (m/w/d) {Stadt}: Visa-Support','Candidates','JobPosting','Real openings only','10 → 100']];
+document.getElementById('pt').innerHTML=PT.map(r=>`<tr>${r.map((c,i)=>`<td${i==1?' style="white-space:nowrap"':''}>${i?c:'<b>'+c+'</b>'}</td>`).join('')}</tr>`).join('');
+
+const O=[
+['Demand sensing','Cold lists, trade fairs, word of mouth','Monitor public nursing vacancies (respecting each source’s terms). Enrich with facility type, size, operator and state refinancing rules, and score by urgency (days open, repeated postings)','Account prioritisation','Qualified accounts per week'],
+['Reach and reply','Generic mailings, office-hours phones','Outreach that references the facility’s own open roles. Inbound answered in under 60 s by voice, chat or WhatsApp from the same fact base as the website','First personal contact, relationships','Speed to lead, reply rate'],
+['Qualify and book','Sales calls to collect basics','The concierge asks about need, facility type, state, timeline, housing and refinancing, books the first meeting and writes a CRM summary','Advisory meeting, pricing','Inquiry → meeting %'],
+['Source and prepare','Agents abroad, paper CVs','Multilingual voice pre-screen in the candidate’s language to collect facts and a document checklist. A B2 voice tutor drills ward German (handover, patient talk)','Selection decisions, interviews','Pre-screen completion, B2 pass rate'],
+['Recognition and visa','Manual files, email chasing','Documents parsed by OCR + LLM, applications pre-filled per state authority, the Defizitbescheid turned into a compensation plan, deadlines and appointments tracked','Authority contact, quality check','Days to recognition per state'],
+['Arrive and stay','Ad-hoc support, churn found late','A WhatsApp companion for registration, bank, insurance and family questions. Pulse check-ins with risk alerts to the employer and your team. A live employer dashboard','Mentoring, conflict resolution','12-month retention'],
+['Content flywheel','Blog posts on gut feeling','Agent transcripts become new FAQ and guide pages, and case data becomes /daten reports. Search and AI answers then feed the concierge','Editorial judgement, fact check','Pages from real questions / month']];
+document.getElementById('ops').innerHTML=O.map(r=>`<tr>${r.map((c,i)=>`<td>${i?c:'<b>'+c+'</b>'}</td>`).join('')}</tr>`).join('');
+
+const A=[
+['Employer concierge (inbound voice + chat)','Answers on site and on the phone, 24/7, in German and English. Covers cost ranges, timelines, recognition and refinancing from the published fact base. Qualifies with 6 questions, books into the calendar, sends a summary email and CRM note. Discloses that it is AI and hands over to a person on request or for pricing exceptions.'],
+['Warm follow-up caller (outbound voice)','Calls back webform leads within minutes, confirms meetings, follows up on proposals and collects missing data (start date, number of roles). Only for contacts with consent or presumed consent. No cold calling.'],
+['Candidate pre-screen (multilingual voice + WhatsApp)','Runs in Malayalam, Hindi, Spanish, Arabic, Tagalog and more. Collects qualifications, experience and German level, explains the employer-pays model, and builds the document checklist. Produces structured data for a human recruiter, never a ranking or rejection.'],
+['Arrival companion (WhatsApp)','Day-1 to month-12 support: city registration, bank, health insurance, tax class, family reunification and exam dates. Runs pulse surveys, flags risk to a human mentor, and turns every unanswered question into a content ticket.']];
+document.getElementById('agents').innerHTML=A.map(a=>`<article class="card"><h3>${a[0]}</h3><p style="margin:0">${a[1]}</p></article>`).join('');
+}
+</script>
+</body>
+</html>
