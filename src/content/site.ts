@@ -22,3 +22,8 @@ export const LIVE_CHAT: LiveChatConfig = {
     { kind: 'phone', label: { en: 'Call us', de: 'Anrufen', sv: 'Ring oss' }, href: 'tel:+000000000' },
   ],
 }
+
+/** Company social profiles: shown in the footer and listed as sameAs in the Organization schema. */
+export const SOCIAL = {
+  linkedin: 'https://www.linkedin.com/company/backskill',
+}

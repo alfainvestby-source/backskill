@@ -2,6 +2,7 @@ import { SITE_URL } from '../content'
 import { faqById } from '../content/faq'
 import { factValue, resolveFacts } from '../content/facts'
 import { LOGO_URL, shareImages } from '../content/share'
+import { SOCIAL } from '../content/site'
 import type { Lang, LocaleConfig, LocalizedPage, Page } from '../content/types'
 
 /** JSON-LD per template: Organization (site-wide), BreadcrumbList, page type, FAQPage. */
@@ -14,6 +15,7 @@ export function JsonLd({ page, content, locale, crumbs, url }: { page: Page; con
     logo: { '@type': 'ImageObject', url: LOGO_URL, width: 512, height: 512 },
     email: factValue('email_sales', locale),
     areaServed: ['DE', 'AT', 'CH', 'SE', 'NO', 'DK', 'FI', 'EE', 'LV', 'LT'],
+    sameAs: Object.values(SOCIAL),
     slogan: locale.lang === 'de' ? 'Fachkräfte, die Ihren Betrieb tragen.' : locale.lang === 'sv' ? 'Kompetensen som säkrar din drift.' : 'The skill that backs your operation.',
   }
   const graph: object[] = [org]
