@@ -3,6 +3,7 @@ import { Card } from '@astryxdesign/core/Card'
 import { Badge } from '@astryxdesign/core/Badge'
 import { Collapsible, CollapsibleGroup } from '@astryxdesign/core/Collapsible'
 import { Stepper, Step } from '@astryxdesign/core/Stepper'
+import { ArrowUpRight } from 'lucide-react'
 import { AppLink } from './AppLink'
 import { Calculator } from './Calculator'
 import { LeadForm } from './LeadForm'
@@ -27,11 +28,12 @@ export function Blocks({ blocks, locale }: { blocks: Block[]; locale: LocaleConf
 
 function CtaButton({ cta, locale, variant, T }: { cta: Cta; locale: LocaleConfig; variant: 'primary' | 'secondary'; T: (s: string) => string }) {
   const href = cta.to.startsWith('http') ? cta.to : hrefFor(cta.to, locale).href
-  // .cta-arrow is decorative: hidden by default, shown by themes that pair the pill with an arrow disc (Theme 2).
+  // Pill + arrow disc (Theme 2). Both halves link to the same place, so clicking either works; the disc is a duplicate
+  // link hidden from assistive tech and the tab order (one tab stop, one announced link). Hidden in themes without the disc.
   return (
     <span className="cta-pair" data-variant={variant}>
       <Button label={T(cta.label)} variant={variant} size="lg" href={href} as={AppLink} />
-      <span className="cta-arrow" aria-hidden="true">↗</span>
+      <AppLink className="cta-arrow" href={href} tabIndex={-1} aria-hidden="true"><ArrowUpRight size={22} strokeWidth={1.75} /></AppLink>
     </span>
   )
 }

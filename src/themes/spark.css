@@ -61,8 +61,12 @@
 /* buttons: black pill + separate arrow disc; secondary = white pill */
 [data-bs-theme="spark"] .astryx-button { border-radius: 999px; font-weight: 550; }
 [data-bs-theme="spark"] .astryx-button[data-variant="secondary"] { background: #fff; color: var(--sp-ink); box-shadow: inset 0 0 0 1px #e3e3e3; }
-[data-bs-theme="spark"] .cta-pair { gap: 4px; }
-[data-bs-theme="spark"] .cta-arrow { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--sp-ink); color: #fff; font-size: 18px; line-height: 1; flex: none; }
+/* Pill + arrow disc, as in the reference: the disc is exactly as tall as the pill, 4px apart, same colour */
+[data-bs-theme="spark"] .cta-pair { --cta-h: 56px; --cta-gap: 4px; gap: var(--cta-gap); }
+[data-bs-theme="spark"] .cta-pair .astryx-button { height: var(--cta-h); padding-inline: 30px; font-size: 17px; font-weight: 550; }
+[data-bs-theme="spark"] .cta-arrow { display: grid; place-items: center; width: var(--cta-h); height: var(--cta-h); border-radius: 50%; background: var(--sp-ink); color: #fff; flex: none; text-decoration: none; }
+[data-bs-theme="spark"] .cta-arrow svg { transition: rotate .4s cubic-bezier(0.2, 0.7, 0.2, 1); }
+@media (max-width: 600px) { [data-bs-theme="spark"] .cta-pair { --cta-h: 50px; } }
 [data-bs-theme="spark"] .cta-pair[data-variant="secondary"] .cta-arrow { background: #fff; color: var(--sp-ink); box-shadow: inset 0 0 0 1px #e3e3e3; }
 
 /* floating pill navigation */

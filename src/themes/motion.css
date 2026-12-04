@@ -58,7 +58,7 @@
 [data-bs-motion="spark"] .steps .astryx-step div:has(> .astryx-step-description) { margin: 0; padding: 0; }
 
 /* 7 · Arrow swap (structure, then motion below) */
-[data-bs-motion="spark"] .cta-pair { position: relative; gap: 0; padding-right: 48px; }
+[data-bs-motion="spark"] .cta-pair { position: relative; gap: 0; padding-right: calc(var(--cta-h, 44px) + var(--cta-gap, 4px)); }
 [data-bs-motion="spark"] .cta-pair .cta-arrow { position: absolute; top: 50%; right: 0; translate: 0 -50%; }
 
 /* 1 · Intro overlay */
@@ -99,9 +99,10 @@
 
   /* 7 · Arrow swap motion */
   [data-bs-motion="spark"] .cta-pair { transition: padding 0.4s var(--m-ease); }
-  [data-bs-motion="spark"] .cta-pair .cta-arrow { transition: right 0.4s var(--m-ease), rotate 0.4s var(--m-ease); }
-  [data-bs-motion="spark"] .cta-pair:hover, [data-bs-motion="spark"] .cta-pair:focus-within { padding-right: 0; padding-left: 48px; }
-  [data-bs-motion="spark"] .cta-pair:hover .cta-arrow, [data-bs-motion="spark"] .cta-pair:focus-within .cta-arrow { right: calc(100% - 44px); rotate: 45deg; }
+  [data-bs-motion="spark"] .cta-pair .cta-arrow { transition: right 0.4s var(--m-ease); }
+  [data-bs-motion="spark"] .cta-pair:hover, [data-bs-motion="spark"] .cta-pair:focus-within { padding-right: 0; padding-left: calc(var(--cta-h, 44px) + var(--cta-gap, 4px)); }
+  [data-bs-motion="spark"] .cta-pair:hover .cta-arrow, [data-bs-motion="spark"] .cta-pair:focus-within .cta-arrow { right: calc(100% - var(--cta-h, 44px)); }
+  [data-bs-motion="spark"] .cta-pair:hover .cta-arrow svg, [data-bs-motion="spark"] .cta-pair:focus-within .cta-arrow svg { rotate: 45deg; }
 
   /* 8 · Card hover */
   [data-bs-motion="spark"] .card { transition: transform 0.35s var(--m-ease), background-color 0.35s; }
