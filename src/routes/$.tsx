@@ -8,6 +8,7 @@ import { SiteFooter } from '../components/SiteFooter'
 import { SiteHeader } from '../components/SiteHeader'
 import { alternatesFor, breadcrumbsFor, contentFor, pageById, pathFor, resolvePath, SITE_URL } from '../content'
 import { resolveFacts } from '../content/facts'
+import { shareImages } from '../content/share'
 import { getLocale, LOCALES, localizeText, ui } from '../content/locales'
 
 export const Route = createFileRoute('/$')({
@@ -29,17 +30,27 @@ export const Route = createFileRoute('/$')({
     const url = SITE_URL + pathFor(page.id, locale)!
     const title = localizeText(resolveFacts(c.title, locale), locale)
     const description = localizeText(resolveFacts(c.description, locale), locale)
+    const img = shareImages(locale.lang)
     return {
       meta: [
         { title },
         { name: 'description', content: description },
-        ...(page.noindex ? [{ name: 'robots', content: 'noindex, follow' }] : []),
+        // max-image-preview:large lets Google show a large thumbnail next to the result
+        { name: 'robots', content: page.noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large' },
         { property: 'og:type', content: 'website' },
         { property: 'og:title', content: title },
         { property: 'og:description', content: description },
         { property: 'og:url', content: url },
         { property: 'og:locale', content: locale.hreflang.replace('-', '_') },
-        { name: 'twitter:card', content: 'summary' },
+        // wide image for WhatsApp, LinkedIn, Facebook, X; the square one is offered to Google via JSON-LD
+        { property: 'og:image', content: img.wide.url },
+        { property: 'og:image:type', content: 'image/png' },
+        { property: 'og:image:width', content: String(img.wide.width) },
+        { property: 'og:image:height', content: String(img.wide.height) },
+        { property: 'og:image:alt', content: img.alt },
+        { name: 'twitter:card', content: 'summary_large_image' },
+        { name: 'twitter:image', content: img.wide.url },
+        { name: 'twitter:image:alt', content: img.alt },
       ],
       links: [
         { rel: 'canonical', href: url },

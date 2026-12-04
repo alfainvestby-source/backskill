@@ -69,6 +69,10 @@ Reusable components saved from the Spark references (`src/components/*`, styles 
 
 To use a saved block, copy it from `src/content/pages/company.ts` (component-library page) into a page and replace the sample values. No new libraries: icons come from `lucide-react` (already used by Astryx, tree-shaken to the ~25 icons in `src/components/icons.tsx`).
 
+## Share and search images
+
+`public/og/` holds the link-preview images: `og-<lang>.png` (1200×630, WhatsApp/LinkedIn/Facebook/X via `og:image`), `square-<lang>.png` (1200×1200, offered to Google as the search thumbnail via JSON-LD `image`) and `logo-512.png` (Organization logo), for `en`, `de` and `sv`. Pages pick the image for their language (`src/content/share.ts`). After changing the copy or design, regenerate with `node scripts/make-share-images.mjs` (needs Playwright locally) and commit the PNGs.
+
 ## Editing content
 
 Everything lives in `src/content/`:
