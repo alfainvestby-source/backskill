@@ -12,6 +12,15 @@ export const FAQ: FaqItem[] = [
     },
   },
   {
+    id: 'faq-shortlist',
+    q: { en: 'Why three dossiers, and what if we need ten people?', de: 'Warum drei Dossiers, und was, wenn wir zehn Personen brauchen?', sv: 'Varför tre profiler, och om vi behöver tio personer?' },
+    a: {
+      en: 'Three is per position. We source and screen many candidates for each opening, run the four BackSkill Verified checks, and send you only the three strongest, so the narrowing happens on our side, not in your inbox. You interview them and hire one. For larger cohorts we agree the shortlist size with you and run interview days, so you never sort through unvetted CVs.',
+      de: 'Drei gilt pro Stelle. Wir suchen und sichten viele Bewerbungen je Stelle, führen die vier BackSkill-Verified-Prüfungen durch und schicken Ihnen nur die drei stärksten – die Auswahl passiert bei uns, nicht in Ihrem Postfach. Sie führen die Gespräche und stellen eine Person ein. Für größere Gruppen vereinbaren wir die Zahl der Dossiers mit Ihnen und organisieren Interviewtage.',
+      sv: 'Tre gäller per tjänst. Vi söker och gallrar många kandidater för varje tjänst, gör de fyra BackSkill Verified-kontrollerna och skickar bara de tre starkaste, så urvalet sker hos oss, inte i er inkorg. Ni intervjuar och anställer en. För större grupper kommer vi överens om antalet profiler och ordnar intervjudagar.',
+    },
+  },
+  {
     id: 'faq-time',
     q: { en: 'How long does it take from brief to first shift?', de: 'Wie lange dauert es vom Auftrag bis zum ersten Arbeitstag?', sv: 'Hur lång tid tar det från behov till första passet?' },
     a: {
@@ -96,9 +105,9 @@ export const FAQ: FaqItem[] = [
     id: 'faq-what-you-do',
     q: { en: 'What do we need to do ourselves?', de: 'Was müssen wir selbst tun?', sv: 'Vad behöver vi göra själva?' },
     a: {
-      en: 'Brief us, interview the three dossiers, sign the contract, and help with housing if you can. Everything else, including paperwork, appointments and onboarding courses, sits with us.',
-      de: 'Uns briefen, die drei Dossiers interviewen, den Vertrag unterschreiben und, wenn möglich, bei der Wohnungssuche helfen. Alles andere, also Unterlagen, Termine und Onboarding-Kurse, liegt bei uns.',
-      sv: 'Ge oss ett tydligt behov, intervjua de tre profilerna, skriv avtalet och hjälp gärna till med boende. Resten – papper, möten och introduktionskurser – sköter vi.',
+      en: 'Brief us, interview the three dossiers for each position, sign the contract, and help with housing if you can. Everything else, including paperwork, appointments and onboarding courses, sits with us.',
+      de: 'Uns briefen, die drei Dossiers je Stelle interviewen, den Vertrag unterschreiben und, wenn möglich, bei der Wohnungssuche helfen. Alles andere, also Unterlagen, Termine und Onboarding-Kurse, liegt bei uns.',
+      sv: 'Ge oss ett tydligt behov, intervjua de tre profilerna per tjänst, skriv avtalet och hjälp gärna till med boende. Resten – papper, möten och introduktionskurser – sköter vi.',
     },
   },
   {

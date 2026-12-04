@@ -142,3 +142,5 @@
 
 /* errors and "over the limit" accents use coral */
 [data-bs-theme="nod"] .form-error { color: var(--nod-coral); }
+[data-bs-theme="nod"] .funnel-bar { background: var(--nod-lime-soft); }
+[data-bs-theme="nod"] .funnel li.hl .funnel-bar { background: var(--nod-forest); color: var(--nod-lime); }

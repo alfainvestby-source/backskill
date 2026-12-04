@@ -54,7 +54,9 @@ export type Block =
   /** Live demo of a site-level component on the component library page. */
   | { type: 'demo'; h2: string; body?: string; component: 'livechat' | 'announcement' | 'megamenu' }
   | { type: 'text'; h2: string; body: string[]; aside?: string[] }
-  | { type: 'dossiers'; h2: string; body: string; note: string }
+  | { type: 'dossiers'; h2: string; body: string; note: string
+      /** Narrowing funnel for one position, widest first; the stage with highlight: true is the shortlist. */
+      funnel?: { label: string; value: string; highlight?: boolean }[]; funnelNote?: string }
   | { type: 'steps'; h2: string; body?: string; steps: { label: string; description: string }[] }
   | { type: 'cards'; h2: string; body?: string; items: { title: string; text: string; to?: string }[] }
   | { type: 'list'; h2: string; body?: string; items: string[] }

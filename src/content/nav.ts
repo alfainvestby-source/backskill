@@ -19,7 +19,7 @@ const NAV: Record<NavLang, NavGroup[]> = {
         { label: 'Construction & skilled trades', to: 'industry-trades', desc: 'Electricians, welders, CNC and mechatronics', icon: 'trades' },
       ] },
     { label: 'Roles', intro: { title: 'Roles', text: 'Requirements, practical test and timeline for every role.', to: 'roles' },
-      promo: { title: 'Three dossiers, not thirty CVs', text: 'Every candidate passes four checks before you meet them.', to: 'verified', cta: 'BackSkill Verified' },
+      promo: { title: 'Three dossiers per position, not thirty CVs', text: 'Every candidate passes four checks before you meet them.', to: 'verified', cta: 'BackSkill Verified' },
       items: [
         { label: 'Registered nurses', to: 'role-nurses', desc: 'B2 tested, recognition-ready', icon: 'nurse' },
         { label: 'Care assistants', to: 'role-care-assistants', desc: 'For care homes and home care', icon: 'care' },
@@ -64,7 +64,7 @@ const NAV: Record<NavLang, NavGroup[]> = {
         { label: 'Bau & Handwerk', to: 'industry-trades', desc: 'Elektriker, Schweißer, CNC und Mechatronik', icon: 'trades' },
       ] },
     { label: 'Berufe', intro: { title: 'Berufe', text: 'Anforderungen, Fachtest und Zeitplan für jeden Beruf.', to: 'roles' },
-      promo: { title: 'Drei Dossiers statt dreißig Lebensläufe', text: 'Vier Prüfungen, bevor Sie eine Fachkraft sehen.', to: 'verified', cta: 'BackSkill Verified' },
+      promo: { title: 'Drei Dossiers pro Stelle statt dreißig Lebensläufe', text: 'Vier Prüfungen, bevor Sie eine Fachkraft sehen.', to: 'verified', cta: 'BackSkill Verified' },
       items: [
         { label: 'Pflegefachkräfte', to: 'role-nurses', desc: 'B2 geprüft, bereit zur Anerkennung', icon: 'nurse' },
         { label: 'Pflegehilfskräfte', to: 'role-care-assistants', desc: 'Für stationäre und ambulante Pflege', icon: 'care' },
@@ -109,7 +109,7 @@ const NAV: Record<NavLang, NavGroup[]> = {
         { label: 'Bygg & hantverk', to: 'industry-trades', desc: 'Elektriker, svetsare, CNC och mekatronik', icon: 'trades' },
       ] },
     { label: 'Yrken', intro: { title: 'Yrken', text: 'Krav, yrkestest och tidsplan för varje yrke.', to: 'roles' },
-      promo: { title: 'Tre profiler, inte trettio CV:n', text: 'Fyra kontroller innan du möter kandidaten.', to: 'verified', cta: 'BackSkill Verified' },
+      promo: { title: 'Tre profiler per tjänst, inte trettio CV:n', text: 'Fyra kontroller innan du möter kandidaten.', to: 'verified', cta: 'BackSkill Verified' },
       items: [
         { label: 'Sjuksköterskor', to: 'role-nurses', desc: 'Språktestade, redo för legitimation', icon: 'nurse' },
         { label: 'Undersköterskor', to: 'role-care-assistants', desc: 'För boenden och hemtjänst', icon: 'care' },

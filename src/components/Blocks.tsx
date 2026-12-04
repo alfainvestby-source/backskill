@@ -83,6 +83,18 @@ function BlockView({ block: b, locale, T, first }: { block: Block; locale: Local
             {/* inline span: its background runs along all lines in reading order (used by the scroll text fill) */}
             <h2 className="statement"><span className="fill-text">{T(b.h2)}</span></h2>
             <p className="intro">{T(b.body)}</p>
+            {b.funnel && (
+              <figure className="funnel">
+                <ol>
+                  {b.funnel.map((f, i) => (
+                    <li key={f.label} className={f.highlight ? 'hl' : undefined} style={{ ['--w' as string]: `${100 - i * (70 / Math.max(1, b.funnel!.length - 1))}%` }}>
+                      <span className="funnel-bar"><b>{T(f.value)}</b> {T(f.label)}</span>
+                    </li>
+                  ))}
+                </ol>
+                {b.funnelNote && <figcaption className="note">{T(b.funnelNote)}</figcaption>}
+              </figure>
+            )}
             <div className="dossiers">{SAMPLE_DOSSIERS[(locale.lang in SAMPLE_DOSSIERS ? locale.lang : 'en') as 'en'].map((d) => <Dossier key={d.role} d={d} />)}</div>
             <p className="note">{T(b.note)}</p>
           </div>
@@ -308,12 +320,15 @@ function Dossier({ d }: { d: SampleDossier }) {
 /** Hero picture. Real image if given; otherwise an illustrated mock: CVs vs three dossiers (default themes)
  *  or an employer "live status" dashboard (Theme 2). Decorative, so hidden from assistive tech. */
 const DASH: Record<'en' | 'de' | 'sv', { nav: string[]; title: string; kpi: string[]; steps: string[]; rows: [string, string, number, string][] }> = {
-  en: { nav: ['Overview', 'Candidates', 'Documents', 'Messages'], title: 'Your hires · live status', kpi: ['3 dossiers ready', '5 in recognition', '4 started'], steps: ['Documents', 'Recognition', 'Visa', 'First day'],
-    rows: [['R. A.', 'Registered nurse', 2, 'Visa appointment booked'], ['J. K.', 'Truck driver (CE)', 1, 'Recognition filed'], ['L. M.', 'Chef', 4, 'Started this week'], ['T. N.', 'Electrician', 0, 'Documents in review']] },
-  de: { nav: ['Übersicht', 'Fachkräfte', 'Unterlagen', 'Nachrichten'], title: 'Ihre Fachkräfte · Status live', kpi: ['3 Dossiers bereit', '5 in Anerkennung', '4 gestartet'], steps: ['Unterlagen', 'Anerkennung', 'Visum', 'Erster Tag'],
-    rows: [['R. A.', 'Pflegefachkraft', 2, 'Visumstermin gebucht'], ['J. K.', 'Berufskraftfahrer (CE)', 1, 'Anerkennung beantragt'], ['L. M.', 'Koch', 4, 'Diese Woche gestartet'], ['T. N.', 'Elektriker', 0, 'Unterlagen in Prüfung']] },
-  sv: { nav: ['Översikt', 'Kandidater', 'Dokument', 'Meddelanden'], title: 'Era rekryteringar · live-status', kpi: ['3 profiler klara', '5 i legitimation', '4 har börjat'], steps: ['Dokument', 'Legitimation', 'Visum', 'Första dagen'],
-    rows: [['R. A.', 'Sjuksköterska', 2, 'Visumtid bokad'], ['J. K.', 'Lastbilschaufför (CE)', 1, 'Legitimation ansökt'], ['L. M.', 'Kock', 4, 'Började denna vecka'], ['T. N.', 'Elektriker', 0, 'Dokument granskas']] },
+  en: { nav: ['Overview', 'Positions', 'Documents', 'Messages'], title: 'Your positions · live status', kpi: ['5 positions open', '3 hired', '1 started'],
+    steps: ['Shortlist', 'Interview', 'Recognition', 'Visa', 'First day'],
+    rows: [['Registered nurse', 'Ward 3', 3, 'R. A. hired · visa booked'], ['Registered nurse', 'Ward 5', 1, '3 dossiers · interviews Thursday'], ['Truck driver (CE)', 'Depot North', 2, 'J. K. hired · licence conversion'], ['Chef', 'Hotel kitchen', 5, 'L. M. started'], ['Electrician', 'Plant 2', 0, 'Shortlist in progress']] },
+  de: { nav: ['Übersicht', 'Stellen', 'Unterlagen', 'Nachrichten'], title: 'Ihre Stellen · Status live', kpi: ['5 Stellen offen', '3 eingestellt', '1 gestartet'],
+    steps: ['Auswahl', 'Interview', 'Anerkennung', 'Visum', 'Erster Tag'],
+    rows: [['Pflegefachkraft', 'Station 3', 3, 'R. A. eingestellt · Visumstermin'], ['Pflegefachkraft', 'Station 5', 1, '3 Dossiers · Interviews Donnerstag'], ['Berufskraftfahrer (CE)', 'Depot Nord', 2, 'J. K. eingestellt · Führerschein'], ['Koch', 'Hotelküche', 5, 'L. M. gestartet'], ['Elektriker', 'Werk 2', 0, 'Auswahl läuft']] },
+  sv: { nav: ['Översikt', 'Tjänster', 'Dokument', 'Meddelanden'], title: 'Era tjänster · live-status', kpi: ['5 öppna tjänster', '3 anställda', '1 har börjat'],
+    steps: ['Urval', 'Intervju', 'Legitimation', 'Visum', 'Första dagen'],
+    rows: [['Sjuksköterska', 'Avdelning 3', 3, 'R. A. anställd · visumtid bokad'], ['Sjuksköterska', 'Avdelning 5', 1, '3 profiler · intervjuer torsdag'], ['Lastbilschaufför (CE)', 'Depå Norr', 2, 'J. K. anställd · körkortsbyte'], ['Kock', 'Hotellkök', 5, 'L. M. har börjat'], ['Elektriker', 'Fabrik 2', 0, 'Urval pågår']] },
 }
 
 function HeroVisual({ lang, image }: { lang: Lang; image?: { src: string; alt: string } }) {
@@ -337,8 +352,8 @@ function HeroVisual({ lang, image }: { lang: Lang; image?: { src: string; alt: s
           <div className="hv-kpis">{d.kpi.map((k) => <span key={k}>{k}</span>)}</div>
           <div className="hv-rows">
             {d.rows.map(([name, role, step, status]) => (
-              <div key={name} className="hv-row">
-                <span className="hv-av">{name.replace(/[ .]/g, '')}</span>
+              <div key={name + role} className="hv-row">
+                <span className="hv-av">{name.slice(0, 1)}</span>
                 <span className="hv-who"><b>{name}</b><small>{role}</small></span>
                 <span className="hv-steps">{d.steps.map((s, i) => <i key={s} className={i < step ? 'done' : i === step ? 'now' : undefined}>{i < step ? '✓ ' : ''}{s}</i>)}</span>
                 <span className="hv-status">{status}</span>

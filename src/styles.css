@@ -290,3 +290,12 @@ p { margin: 0 0 12px; }
   .hv-steps { grid-column: 1 / -1; }
   .hv-status { grid-column: 2; }
 }
+
+/* shortlist funnel (dossier section): bars narrow per stage, the shortlist stage is highlighted */
+.funnel { max-width: 760px; margin: 8px 0 40px; }
+.funnel ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; justify-items: center; }
+.funnel li { width: var(--w, 100%); min-width: max-content; }
+.funnel-bar { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 46px; padding: 0 18px; border-radius: 999px; background: color-mix(in srgb, var(--bs-ink) 7%, transparent); font-size: 15px; white-space: nowrap; }
+.funnel-bar b { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.funnel li.hl .funnel-bar { background: var(--color-accent); color: var(--color-on-accent); }
+.funnel figcaption { text-align: center; }

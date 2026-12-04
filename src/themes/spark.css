@@ -191,3 +191,6 @@
   font: 560 clamp(64px, 16vw, 230px) / 0.9 var(--font-family-heading); letter-spacing: -0.06em; color: var(--sp-ink);
 }
 [data-bs-theme="spark"] .form-error { color: var(--sp-orange); }
+[data-bs-theme="spark"] .funnel { margin-inline: auto; }
+[data-bs-theme="spark"] .funnel-bar { background: var(--sp-grey); }
+[data-bs-theme="spark"] .funnel li.hl .funnel-bar { background: var(--sp-pink); color: var(--sp-ink); }
