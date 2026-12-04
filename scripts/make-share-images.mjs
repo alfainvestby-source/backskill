@@ -5,6 +5,8 @@
  *   og-<lang>.png      1200×630  — WhatsApp, LinkedIn, Facebook, X link previews (og:image)
  *   square-<lang>.png  1200×1200 — square thumbnail Google may show next to search results (schema.org image)
  *   logo-512.png                 — square logo for Organization schema
+ * Also brand/linkedin-cover-1128x191.png and @2x (2256×382): LinkedIn company page cover (EN). LinkedIn overlays the
+ * page logo on the lower-left, so that zone is kept empty; key content sits in the centre for mobile crops.
  * Design follows Theme 2 (pink field, soft corners, app icon, tilted dossier cards).
  */
 import { createRequire } from 'node:module'
@@ -73,20 +75,42 @@ const square = (c) => `<style>${css}
 .c0 { top: 0; left: 0; rotate: -3deg; } .c1 { top: 124px; left: 0; rotate: 2deg; } .c2 { top: 248px; left: 0; rotate: -1.5deg; }
 </style><div class="wrap"><div class="brand"><span class="icon"><i class="dot"></i></span>BackSkill</div><h1>${c.h}</h1>${cards(c)}</div>`
 
+const cover = (c) => `<style>${css}
+:root { --w: 1128px; --h: 191px; --cw: 290px; }
+body { background:
+    radial-gradient(ellipse 22% 70% at -4% -20%, #ffc8fb 99.4%, transparent 100%),
+    radial-gradient(ellipse 22% 70% at 104% -20%, #ffc8fb 99.4%, transparent 100%),
+    radial-gradient(ellipse 22% 70% at -4% 120%, #ffc8fb 99.4%, transparent 100%),
+    radial-gradient(ellipse 22% 70% at 104% 120%, #ffc8fb 99.4%, transparent 100%), #ff8bf2; }
+.text { position: absolute; left: 300px; top: 34px; width: 430px; }
+h1 { font-size: 34px; line-height: 1; letter-spacing: -.045em; }
+.sub { font-size: 15px; margin-top: 12px; font-weight: 550; }
+.url { position: absolute; right: 28px; bottom: 14px; font-size: 13px; opacity: .75; }
+.cards { position: absolute; left: 765px; top: 22px; width: 290px; height: 150px; }
+.card { padding: 9px 12px; gap: 10px; border-radius: 12px; box-shadow: 0 8px 18px rgb(120 0 110 / .2); }
+.av { width: 30px; height: 30px; } .card b { font-size: 14px; } .card small { font-size: 11.5px; margin-top: 0; }
+.tick { padding: 3px 8px; font-size: 10.5px; }
+.c0 { top: 0; left: 0; rotate: -3deg; } .c1 { top: 50px; left: 8px; rotate: 2deg; } .c2 { top: 100px; left: 0; rotate: -1.5deg; }
+</style><div class="text"><h1>${c.h}</h1><p class="sub">${c.sub}</p></div>${cards(c)}<p class="url">backskill.com</p>`
+
 const logo = `<style>${css} :root { --w: 512px; --h: 512px; --ic: 400px; } body { background: #fff; display: grid; place-items: center; } .icon { box-shadow: none; }</style><span class="icon"></span>`
 
 const browser = await chromium.launch()
-const shot = async (html, w, h, file) => {
-  const page = await browser.newPage({ viewport: { width: w, height: h } })
+const shot = async (html, w, h, file, scale = 1, dir = out) => {
+  const page = await browser.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: scale })
   await page.setContent(`<!doctype html><html><body>${html}</body></html>`, { waitUntil: 'load' })
   await page.evaluate(() => document.fonts.ready)
-  await page.screenshot({ path: path.join(out, file) })
+  await page.screenshot({ path: path.join(dir, file) })
   await page.close()
-  console.log('wrote public/og/' + file)
+  console.log('wrote ' + path.relative(root, path.join(dir, file)))
 }
 for (const [lang, c] of Object.entries(COPY)) {
   await shot(og(c), 1200, 630, `og-${lang}.png`)
   await shot(square(c), 1200, 1200, `square-${lang}.png`)
 }
 await shot(logo, 512, 512, 'logo-512.png')
+const brand = path.join(root, 'brand')
+mkdirSync(brand, { recursive: true })
+await shot(cover(COPY.en), 1128, 191, 'linkedin-cover-1128x191.png', 1, brand)
+await shot(cover(COPY.en), 1128, 191, 'linkedin-cover-1128x191@2x.png', 2, brand)
 await browser.close()
