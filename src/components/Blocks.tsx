@@ -1,7 +1,7 @@
 import { Button } from '@astryxdesign/core/Button'
 import { Card } from '@astryxdesign/core/Card'
 import { Badge } from '@astryxdesign/core/Badge'
-import { Collapsible } from '@astryxdesign/core/Collapsible'
+import { Collapsible, CollapsibleGroup } from '@astryxdesign/core/Collapsible'
 import { Stepper, Step } from '@astryxdesign/core/Stepper'
 import { AppLink } from './AppLink'
 import { Calculator } from './Calculator'
@@ -156,23 +156,36 @@ function BlockView({ block: b, locale, T, first }: { block: Block; locale: Local
           </div>
         </section>
       )
-    case 'faq':
+    case 'faq': {
+      const t = ui(locale.lang)
+      const items = b.ids.flatMap((id) => {
+        const f = faqById(id)
+        const q = f?.q[locale.lang as Lang] ?? f?.q.en
+        const a = f?.a[locale.lang as Lang] ?? f?.a.en
+        return q && a ? [{ id, q, a }] : []
+      })
       return (
-        <section className="band tint" id="faq">
-          <div className="wrap narrow">
-            <h2>{T(b.h2)}</h2>
-            <div className="faq">
-              {b.ids.map((id, idx) => {
-                const f = faqById(id)
-                const q = f?.q[locale.lang as Lang] ?? f?.q.en
-                const a = f?.a[locale.lang as Lang] ?? f?.a.en
-                if (!q || !a) return null
-                return <Collapsible key={id} value={id} defaultIsOpen={idx === 0} trigger={<span className="faq-q">{T(q)}</span>}><p className="faq-a">{T(a)}</p></Collapsible>
-              })}
+        <section className="band tint faq-band" id="faq">
+          <div className="wrap faq-layout">
+            <div className="faq-aside">
+              <p>{T(t.faqAside)}</p>
+              <CtaButton cta={{ label: t.faqAsideCta, to: 'book' }} locale={locale} variant="primary" T={T} />
+            </div>
+            <div className="faq-main">
+              <h2>{T(b.h2)}</h2>
+              {/* type="single": opening one question closes the others. Closed answers stay in the HTML (crawlable). */}
+              <div className="faq">
+                <CollapsibleGroup type="single" defaultValue={items[0]?.id}>
+                  {items.map((f) => (
+                    <Collapsible key={f.id} value={f.id} trigger={<span className="faq-q">{T(f.q)}</span>}><p className="faq-a">{T(f.a)}</p></Collapsible>
+                  ))}
+                </CollapsibleGroup>
+              </div>
             </div>
           </div>
         </section>
       )
+    }
     case 'calculator':
       return (
         <section className="band">

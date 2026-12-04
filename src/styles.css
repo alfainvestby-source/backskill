@@ -162,10 +162,26 @@ p { margin: 0 0 12px; }
 @media (max-width: 560px) { .facts > div { grid-template-columns: 1fr; gap: 2px; } }
 
 /* faq */
-.faq { display: grid; gap: 8px; }
-.faq > * { background: var(--bs-bg); border-radius: 12px; padding: 4px 16px; }
-.faq-q { font-weight: 650; font-size: 17px; }
-.faq-a { color: var(--bs-mute); margin: 4px 0 12px; }
+.faq-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
+.faq-aside { position: sticky; top: 112px; }
+.faq-aside p { font-size: clamp(18px, 1.6vw, 21px); font-weight: 550; line-height: 1.35; max-width: 28ch; margin: 0 0 20px; }
+.faq-main h2 { margin-bottom: 32px; }
+.faq { display: grid; gap: 10px; }
+.faq .astryx-collapsible { background: var(--bs-bg); border: 6px solid color-mix(in srgb, var(--bs-ink) 5%, var(--bs-bg)); border-radius: 26px; transition: background-color .3s, border-color .3s; }
+.faq .astryx-collapsible-trigger { padding: 24px 30px; gap: 20px; text-align: left; }
+.faq .astryx-collapsible-trigger > .astryx-icon { display: none; }
+.faq .astryx-collapsible-trigger::after { content: "+"; flex: none; width: 24px; text-align: center; font-size: 24px; font-weight: 400; line-height: 1; }
+.faq .astryx-collapsible-trigger[data-open="open"]::after { content: "−"; }
+.faq .astryx-collapsible:has(> [data-open="open"]) { background: var(--bs-tint); border-color: transparent; }
+.faq .astryx-collapsible-content > div { padding: 0 30px 28px; }
+.faq-q { font-weight: 550; font-size: 17px; line-height: 1.35; }
+.faq-a { margin: 0; color: var(--bs-ink); font-size: 16px; line-height: 1.6; max-width: 62ch; }
+@media (max-width: 860px) {
+  .faq-layout { grid-template-columns: 1fr; }
+  .faq-aside { position: static; order: 2; }
+  .faq .astryx-collapsible-trigger { padding: 20px 22px; }
+  .faq .astryx-collapsible-content > div { padding: 0 22px 22px; }
+}
 
 /* calculator */
 .calc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: start; }

@@ -104,7 +104,11 @@
 [data-bs-theme="nod"] .compare td:nth-child(2), [data-bs-theme="nod"] .compare thead th:nth-child(2) { background: var(--nod-lime-soft); color: var(--nod-forest); }
 
 /* faq on lime panel */
-[data-bs-theme="nod"] .faq > * { border-radius: 20px; box-shadow: var(--nod-shadow); }
+[data-bs-theme="nod"] .faq .astryx-collapsible { border-color: #fff; box-shadow: var(--nod-shadow); }
+[data-bs-theme="nod"] .faq .astryx-collapsible:has(> [data-open="open"]) { background: var(--nod-forest); border-color: var(--nod-forest); color: #fff; }
+[data-bs-theme="nod"] .faq .astryx-collapsible:has(> [data-open="open"]) .astryx-collapsible-trigger,
+[data-bs-theme="nod"] .faq .astryx-collapsible:has(> [data-open="open"]) .faq-q { color: #fff; }
+[data-bs-theme="nod"] .faq .astryx-collapsible:has(> [data-open="open"]) .faq-a { color: rgb(255 255 255 / 0.85); }
 
 /* calculator: forest result card, coral vs lime bars (the reference's "over" vs "covered") */
 [data-bs-theme="nod"] .calc-result { background: var(--nod-forest); color: #fff; border-radius: 28px; }

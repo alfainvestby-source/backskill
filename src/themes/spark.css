@@ -156,9 +156,8 @@
 [data-bs-theme="spark"] .compare td:nth-child(2), [data-bs-theme="spark"] .compare thead th:nth-child(2) { background: var(--sp-lav-soft); color: var(--sp-ink); }
 
 /* FAQ: white rows, open row turns lavender */
-[data-bs-theme="spark"] .faq > * { background: #fff; border: 1px solid #e8e8e8; border-radius: 12px; }
-[data-bs-theme="spark"] .faq .astryx-collapsible:has(> [data-open="open"]) { background: var(--sp-lav); border-color: var(--sp-lav); }
-[data-bs-theme="spark"] .faq .astryx-collapsible:has(> [data-open="open"]) .faq-a { color: var(--sp-ink); }
+[data-bs-theme="spark"] .faq .astryx-collapsible { background: #fff; border-color: #f0f0f0; }
+[data-bs-theme="spark"] .faq .astryx-collapsible:has(> [data-open="open"]) { background: var(--sp-lav); border-color: transparent; }
 
 /* calculator: black card, orange vs lime (from the AI "AaBb" card) */
 [data-bs-theme="spark"] .calc-result { background: var(--sp-ink); color: #fff; border-radius: 20px; }
