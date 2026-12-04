@@ -1,5 +1,7 @@
 # Deploying BackSkill to the VPS
 
+> Deploying agent: start with [`HANDOVER.md`](HANDOVER.md). This file is the detailed reference.
+
 Target: Hostinger VPS `srv1369294.hstgr.cloud`, domain `www.backskill.com` (apex `backskill.com` redirects to www).
 The app is a self-contained Node server (`.output/server/index.mjs`). The recommended setup is **Docker Compose with Caddy**, which obtains and renews Let's Encrypt certificates automatically.
 

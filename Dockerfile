@@ -6,7 +6,11 @@ RUN npm ci --no-audit --no-fund
 COPY . .
 # Canonical/hreflang/sitemap base URL is baked in at build time.
 ARG VITE_SITE_URL=https://www.backskill.com
-ENV VITE_SITE_URL=$VITE_SITE_URL
+# Look and feel: default theme, motion pack, and whether the temporary theme picker is shown
+ARG VITE_DEFAULT_THEME=default
+ARG VITE_DEFAULT_MOTION=
+ARG VITE_THEME_PICKER=1
+ENV VITE_SITE_URL=$VITE_SITE_URL VITE_DEFAULT_THEME=$VITE_DEFAULT_THEME VITE_DEFAULT_MOTION=$VITE_DEFAULT_MOTION VITE_THEME_PICKER=$VITE_THEME_PICKER
 RUN npm run check:content && npm run build
 
 FROM node:22-alpine AS run

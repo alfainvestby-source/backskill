@@ -6,6 +6,9 @@ services:
       context: .
       args:
         VITE_SITE_URL: ${VITE_SITE_URL:-https://www.backskill.com}
+        VITE_DEFAULT_THEME: ${VITE_DEFAULT_THEME:-default}
+        VITE_DEFAULT_MOTION: ${VITE_DEFAULT_MOTION:-}
+        VITE_THEME_PICKER: ${VITE_THEME_PICKER:-1}
     restart: unless-stopped
     environment:
       LEAD_WEBHOOK_URL: ${LEAD_WEBHOOK_URL:-}
@@ -27,6 +30,9 @@ services:
     environment:
       SITE_HOST: ${SITE_HOST:-www.backskill.com}
       APEX_HOST: ${APEX_HOST:-backskill.com}
+      # staging basic auth (only read by deploy/Caddyfile.staging)
+      STAGING_USER: ${STAGING_USER:-}
+      STAGING_HASH: ${STAGING_HASH:-}
     volumes:
       - ./deploy/${CADDYFILE:-Caddyfile}:/etc/caddy/Caddyfile:ro
       - caddy_data:/data

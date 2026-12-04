@@ -5,7 +5,7 @@ Master line: *The skill that backs your operation.* · *Fachkräfte, die Ihren B
 
 - **Stack:** [TanStack Start](https://tanstack.com/start) (React 19, SSR, Vite 8) + [Astryx](https://astryx.atmeta.com/) design system (`@astryxdesign/core` 0.7, theme-neutral, pinned) + Nitro Node server output.
 - **Spec:** [`docs/prd.md`](docs/prd.md) is the product requirements document; [`docs/spec.json`](docs/spec.json) and [`docs/spec.html`](docs/spec.html) hold the full content/SEO spec; [`docs/competitor-teardown.html`](docs/competitor-teardown.html) is the market research it is based on.
-- **Deploy:** see [`DEPLOY.md`](DEPLOY.md) (Docker Compose + Caddy with automatic HTTPS on a VPS).
+- **Deploy:** hand [`HANDOVER.md`](HANDOVER.md) to the deploying agent (step-by-step brief + `scripts/smoke.sh`); reference in [`DEPLOY.md`](DEPLOY.md) (Docker Compose + Caddy with automatic HTTPS on a VPS).
 
 ## Commands
 
