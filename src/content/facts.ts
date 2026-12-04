@@ -23,11 +23,10 @@ export const FACTS: Fact[] = [
   { key: 'min_years_nurse', value: null, fallback: { en: 'two', de: 'zwei', sv: 'två' } },
   { key: 'phone_display', value: null, fallback: { en: 'phone number coming soon', de: 'Telefonnummer folgt', sv: 'telefonnummer kommer snart' } },
   { key: 'email_sales', value: null, fallback: { en: 'hello@backskill.com', de: 'hello@backskill.com', sv: 'hello@backskill.com' } },
-  { key: 'legal_entity', value: null, fallback: { en: '[legal entity to be added]', de: '[Firma wird ergänzt]', sv: '[bolagsnamn läggs till]' } },
-  { key: 'legal_address', value: null, fallback: { en: '[registered address to be added]', de: '[Anschrift wird ergänzt]', sv: '[adress läggs till]' } },
-  { key: 'legal_register', value: null, fallback: { en: '[register court and number to be added]', de: '[Registergericht und -nummer werden ergänzt]', sv: '[organisationsnummer läggs till]' } },
-  { key: 'vat_id', value: null, fallback: { en: '[VAT ID to be added]', de: '[USt-IdNr. wird ergänzt]', sv: '[momsnummer läggs till]' } },
-  { key: 'managing_director', value: null, fallback: { en: '[managing director to be added]', de: '[Geschäftsführung wird ergänzt]', sv: '[vd läggs till]' } },
+  { key: 'legal_entity', value: 'Altro Capital OÜ', fallback: { en: '[legal entity to be added]', de: '[Firma wird ergänzt]', sv: '[bolagsnamn läggs till]' } },
+  { key: 'legal_address', value: { en: 'Kirsi 8, Tallinn, Estonia', de: 'Kirsi 8, Tallinn, Estland', sv: 'Kirsi 8, Tallinn, Estland' }, fallback: { en: '[registered address to be added]', de: '[Anschrift wird ergänzt]', sv: '[adress läggs till]' } },
+  { key: 'legal_register', value: { en: 'Estonian Commercial Register, registry code 11554687', de: 'Estnisches Handelsregister, Registrikood 11554687', sv: 'Estniska handelsregistret, registreringskod 11554687' }, fallback: { en: '[register court and number to be added]', de: '[Registergericht und -nummer werden ergänzt]', sv: '[organisationsnummer läggs till]' } },
+  { key: 'managing_director', value: 'Janno Viiding', fallback: { en: '[managing director to be added]', de: '[Geschäftsführung wird ergänzt]', sv: '[vd läggs till]' } },
 ]
 
 const byKey = new Map(FACTS.map((f) => [f.key, f]))
@@ -37,7 +36,7 @@ export function factValue(key: string, locale: LocaleConfig): string {
   if (!f) return `{{${key}}}`
   if (f.value !== null) {
     if (typeof f.value === 'string') return f.value
-    const v = f.value[locale.currency] ?? f.value.EUR
+    const v = f.value[locale.lang] ?? f.value[locale.currency] ?? f.value.EUR ?? f.value.en
     if (v) return v
   }
   return f.fallback[locale.lang as Lang] ?? f.fallback.en ?? key

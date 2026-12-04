@@ -93,8 +93,8 @@ export interface FaqItem {
 
 export interface Fact {
   key: string
-  /** Confirmed value per currency or a plain value. null = not confirmed yet. */
-  value: null | string | Partial<Record<LocaleConfig['currency'], string>>
+  /** Confirmed value: plain, per language (for wording that differs by language) or per currency. null = not confirmed yet. */
+  value: null | string | Partial<Record<LocaleConfig['currency'] | Lang, string>>
   /** Wording used while the value is unconfirmed. */
   fallback: Partial<Record<Lang, string>>
 }

@@ -49,17 +49,17 @@ export const companyPages: Page[] = [
   },
   // ---------------------------------------------------------------- legal (noindex until company data is confirmed)
   {
-    id: 'imprint', template: 'T15 Legal', parent: 'home', schema: 'legal', noindex: true,
+    id: 'imprint', template: 'T15 Legal', parent: 'home', schema: 'legal',
     content: {
-      en: { path: 'imprint', crumb: 'Imprint', title: 'Imprint | BackSkill', description: 'Legal information about BackSkill: company, registered address, register entry, VAT ID and the people responsible for this website.',
+      en: { path: 'imprint', crumb: 'Imprint', title: 'Imprint | BackSkill', description: 'Legal information about BackSkill: company, registered address, register entry and the people responsible for this website.',
         blocks: [
           { type: 'hero', h1: 'Imprint', lead: 'Information pursuant to § 5 DDG (Germany) and § 5 ECG (Austria).' },
-          { type: 'facts', h2: 'Provider', rows: [['Company', '{{legal_entity}}'], ['Address', '{{legal_address}}'], ['Managing director', '{{managing_director}}'], ['Register', '{{legal_register}}'], ['VAT ID', '{{vat_id}}'], ['Email', '{{email_sales}}'], ['Phone', '{{phone_display}}']] },
+          { type: 'facts', h2: 'Provider', rows: [['Company', '{{legal_entity}}'], ['Address', '{{legal_address}}'], ['Managing director', '{{managing_director}}'], ['Register', '{{legal_register}}'], ['Email', '{{email_sales}}'], ['Phone', '{{phone_display}}']] },
         ] },
-      de: { path: 'impressum', crumb: 'Impressum', title: 'Impressum | BackSkill', description: 'Rechtliche Angaben zu BackSkill: Firma, Anschrift, Registereintrag, Umsatzsteuer-ID und die für den Inhalt dieser Website verantwortlichen Personen.',
+      de: { path: 'impressum', crumb: 'Impressum', title: 'Impressum | BackSkill', description: 'Rechtliche Angaben zu BackSkill: Firma, Anschrift, Registereintrag und die für den Inhalt dieser Website verantwortlichen Personen.',
         blocks: [
           { type: 'hero', h1: 'Impressum', lead: 'Angaben gemäß § 5 DDG (Deutschland) und § 5 ECG (Österreich).' },
-          { type: 'facts', h2: 'Anbieter', rows: [['Firma', '{{legal_entity}}'], ['Anschrift', '{{legal_address}}'], ['Geschäftsführung', '{{managing_director}}'], ['Register', '{{legal_register}}'], ['USt-IdNr.', '{{vat_id}}'], ['E-Mail', '{{email_sales}}'], ['Telefon', '{{phone_display}}']] },
+          { type: 'facts', h2: 'Anbieter', rows: [['Firma', '{{legal_entity}}'], ['Anschrift', '{{legal_address}}'], ['Geschäftsführung', '{{managing_director}}'], ['Register', '{{legal_register}}'], ['E-Mail', '{{email_sales}}'], ['Telefon', '{{phone_display}}']] },
         ] },
     },
   },

@@ -6,6 +6,8 @@ import { footerFor } from '../content/nav'
 import type { LocaleConfig } from '../content/types'
 import { MarketSwitcher } from './SiteHeader'
 
+const COOKIE_SETTINGS: Partial<Record<string, string>> = { en: 'Cookie settings', de: 'Cookie-Einstellungen', sv: 'Cookieinställningar' }
+
 export function SiteFooter({ locale, pageId }: { locale: LocaleConfig; pageId?: string }) {
   const t = ui(locale.lang)
   const cols = footerFor(locale.lang)
@@ -33,7 +35,7 @@ export function SiteFooter({ locale, pageId }: { locale: LocaleConfig; pageId?: 
           ))}
         </div>
       </div>
-      <p className="wrap legal-line">© {year} {factValue('legal_entity', locale)} · {factValue('vat_id', locale)}</p>
+      <p className="wrap legal-line">© {year} {factValue('legal_entity', locale)} · <a href="#cookie-settings" data-cookie-settings>{COOKIE_SETTINGS[locale.lang] ?? COOKIE_SETTINGS.en}</a></p>
     </footer>
   )
 }

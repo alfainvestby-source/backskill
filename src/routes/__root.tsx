@@ -25,6 +25,7 @@ import { ANNOUNCEMENT, LIVE_CHAT } from '../content/site'
 import { AnnouncementBar } from '../components/AnnouncementBar'
 import { LiveChat } from '../components/LiveChat'
 import { ThemePicker } from '../components/ThemePicker'
+import { ConsentBanner } from '../components/ConsentBanner'
 import { DEFAULT_MOTION, DEFAULT_THEME, PICKER_ENABLED, themeBootScript } from '../themes/registry'
 
 // Astryx ships de, sv, no, da, fi catalogs; et, lv, lt fall back to English until we add our own (see docs/prd.md §10).
@@ -83,6 +84,7 @@ function RootDocument({ children }: { children: ReactNode }) {
             </LinkProvider>
           </Theme>
         </InternationalizationProvider>
+        <ConsentBanner lang={locale.lang} privacyHref={hrefFor('privacy', locale).href} />
         {PICKER_ENABLED && <ThemePicker />}
         <Scripts />
       </body>

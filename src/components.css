@@ -200,3 +200,11 @@ a.fc-card:focus-visible { outline: 2px solid var(--color-accent); outline-offset
 [data-bs-theme="spark"] .pr-badge { background: var(--sp-lime); color: var(--sp-ink); }
 [data-bs-theme="spark"] .pr-toggle button[aria-pressed="true"] { background: var(--sp-pink); color: var(--sp-ink); }
 [data-bs-theme="spark"] .annc { --annc-a: #d6158f; --annc-b: #ff5fb8; }
+
+/* Cookie consent (GA4 only after Accept), see ConsentBanner.tsx */
+.cookie-consent { position: fixed; z-index: 60; left: 16px; right: 16px; bottom: 16px; max-width: 560px; margin-inline: auto; padding: 16px 18px; border-radius: 16px; background: var(--bs-bg); color: var(--bs-ink); border: 1px solid var(--bs-rule); box-shadow: 0 16px 40px rgb(0 0 0 / 0.16); }
+.cookie-consent p { margin: 0 0 12px; font-size: 14.5px; line-height: 1.45; }
+.cookie-consent a { color: inherit; }
+.cookie-consent-actions { display: flex; gap: 10px; }
+.cookie-consent-btn { flex: 1; padding: 10px 14px; border-radius: 999px; border: 1px solid var(--bs-ink); background: var(--bs-bg); color: var(--bs-ink); font: inherit; font-weight: 600; cursor: pointer; }
+.cookie-consent-btn:hover, .cookie-consent-btn:focus-visible { background: var(--bs-tint); }
