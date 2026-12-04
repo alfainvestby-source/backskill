@@ -55,9 +55,10 @@ function BlockView({ block: b, locale, T, first }: { block: Block; locale: Local
                   {b.secondary && <CtaButton cta={b.secondary} locale={locale} variant="secondary" T={T} />}
                 </div>
               )}
+              {b.note && <p className="hero-note">{T(b.note)}</p>}
               {b.badges && <ul className="badges">{b.badges.map((x) => <li key={x}><Badge label={T(x)} variant="success" /></li>)}</ul>}
             </div>
-            {b.badges && <HeroVisual />}
+            {(b.visual || b.image) && <HeroVisual lang={locale.lang} image={b.image} />}
           </div>
         </section>
       )
@@ -77,7 +78,8 @@ function BlockView({ block: b, locale, T, first }: { block: Block; locale: Local
       return (
         <section className="band tint">
           <div className="wrap">
-            <h2>{T(b.h2)}</h2>
+            {/* inline span: its background runs along all lines in reading order (used by the scroll text fill) */}
+            <h2 className="statement"><span className="fill-text">{T(b.h2)}</span></h2>
             <p className="intro">{T(b.body)}</p>
             <div className="dossiers">{SAMPLE_DOSSIERS[(locale.lang in SAMPLE_DOSSIERS ? locale.lang : 'en') as 'en'].map((d) => <Dossier key={d.role} d={d} />)}</div>
             <p className="note">{T(b.note)}</p>
@@ -288,9 +290,21 @@ function Dossier({ d }: { d: SampleDossier }) {
   )
 }
 
-/** Hero picture: three verified dossiers stacked against thirty unvetted CVs. */
-function HeroVisual() {
+/** Hero picture. Real image if given; otherwise an illustrated mock: CVs vs three dossiers (default themes)
+ *  or an employer "live status" dashboard (Theme 2). Decorative, so hidden from assistive tech. */
+const DASH: Record<'en' | 'de' | 'sv', { nav: string[]; title: string; kpi: string[]; steps: string[]; rows: [string, string, number, string][] }> = {
+  en: { nav: ['Overview', 'Candidates', 'Documents', 'Messages'], title: 'Your hires · live status', kpi: ['3 dossiers ready', '5 in recognition', '4 started'], steps: ['Documents', 'Recognition', 'Visa', 'First day'],
+    rows: [['R. A.', 'Registered nurse', 2, 'Visa appointment booked'], ['J. K.', 'Truck driver (CE)', 1, 'Recognition filed'], ['L. M.', 'Chef', 4, 'Started this week'], ['T. N.', 'Electrician', 0, 'Documents in review']] },
+  de: { nav: ['Übersicht', 'Fachkräfte', 'Unterlagen', 'Nachrichten'], title: 'Ihre Fachkräfte · Status live', kpi: ['3 Dossiers bereit', '5 in Anerkennung', '4 gestartet'], steps: ['Unterlagen', 'Anerkennung', 'Visum', 'Erster Tag'],
+    rows: [['R. A.', 'Pflegefachkraft', 2, 'Visumstermin gebucht'], ['J. K.', 'Berufskraftfahrer (CE)', 1, 'Anerkennung beantragt'], ['L. M.', 'Koch', 4, 'Diese Woche gestartet'], ['T. N.', 'Elektriker', 0, 'Unterlagen in Prüfung']] },
+  sv: { nav: ['Översikt', 'Kandidater', 'Dokument', 'Meddelanden'], title: 'Era rekryteringar · live-status', kpi: ['3 profiler klara', '5 i legitimation', '4 har börjat'], steps: ['Dokument', 'Legitimation', 'Visum', 'Första dagen'],
+    rows: [['R. A.', 'Sjuksköterska', 2, 'Visumtid bokad'], ['J. K.', 'Lastbilschaufför (CE)', 1, 'Legitimation ansökt'], ['L. M.', 'Kock', 4, 'Började denna vecka'], ['T. N.', 'Elektriker', 0, 'Dokument granskas']] },
+}
+
+function HeroVisual({ lang, image }: { lang: Lang; image?: { src: string; alt: string } }) {
+  if (image) return <div className="hero-visual has-img"><img className="hero-img" src={image.src} alt={image.alt} /></div>
   const cvs = Array.from({ length: 30 }, (_, i) => i)
+  const d = DASH[(lang in DASH ? lang : 'en') as 'en']
   return (
     <div className="hero-visual" aria-hidden="true">
       <div className="cv-grid">{cvs.map((i) => <span key={i} />)}</div>
@@ -300,6 +314,23 @@ function HeroVisual() {
             <span className="mini-avatar" /><span className="mini-lines"><i /><i /></span><span className="mini-check">✓✓✓✓</span>
           </div>
         ))}
+      </div>
+      <div className="hv-dash">
+        <div className="hv-side"><span className="hv-logo" />{d.nav.map((n, i) => <span key={n} className={i === 1 ? 'on' : undefined}>{n}</span>)}</div>
+        <div className="hv-main">
+          <p className="hv-title">{d.title}</p>
+          <div className="hv-kpis">{d.kpi.map((k) => <span key={k}>{k}</span>)}</div>
+          <div className="hv-rows">
+            {d.rows.map(([name, role, step, status]) => (
+              <div key={name} className="hv-row">
+                <span className="hv-av">{name.replace(/[ .]/g, '')}</span>
+                <span className="hv-who"><b>{name}</b><small>{role}</small></span>
+                <span className="hv-steps">{d.steps.map((s, i) => <i key={s} className={i < step ? 'done' : i === step ? 'now' : undefined}>{i < step ? '✓ ' : ''}{s}</i>)}</span>
+                <span className="hv-status">{status}</span>
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
     </div>
   )

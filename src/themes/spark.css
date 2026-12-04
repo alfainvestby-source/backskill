@@ -78,22 +78,40 @@
 @media (max-width: 1240px) { [data-bs-theme="spark"] .bar { width: auto; } }
 
 /* home hero: hot pink field with soft-pink arcs, centred copy, white "browser" card rising from the bottom */
+/* Hero field: hot pink with four soft-pink corner shapes (reference 2). The corners are ellipses centred just outside
+   each corner; --m-k (1 → 0.4) scales them, and the motion pack drives it from scroll so the dark pink fills the corners.
+   Here (look only) they sit at the section corners; with motion on they are pinned to the viewport. */
 [data-bs-theme="spark"] main > .hero-first:first-child {
-  margin-top: -78px; padding-top: 150px; padding-bottom: 0; overflow: hidden;
-  background:
-    radial-gradient(circle at -6% 108%, var(--sp-pink-soft) 0 24vw, transparent calc(24vw + 1px)),
-    radial-gradient(circle at 106% 108%, var(--sp-pink-soft) 0 24vw, transparent calc(24vw + 1px)),
-    radial-gradient(circle at -6% -10%, var(--sp-pink-soft) 0 16vw, transparent calc(16vw + 1px)),
-    radial-gradient(circle at 106% -10%, var(--sp-pink-soft) 0 16vw, transparent calc(16vw + 1px)),
-    var(--sp-pink);
+  --c-rx: 32vw; --c-ry: 46vh; --c-x: 6vw; --c-y: 20vh;
+  --c-sz: calc(var(--c-rx) * var(--m-k, 1)) calc(var(--c-ry) * var(--m-k, 1));
+  margin-top: -78px; padding-top: 140px; padding-bottom: clamp(28px, 4vw, 56px); overflow: hidden;
+  background-color: var(--sp-pink);
+  background-image:
+    radial-gradient(ellipse var(--c-sz) at calc(0px - var(--c-x)) calc(0px - var(--c-y)), var(--sp-pink-soft) 99.4%, transparent 100%),
+    radial-gradient(ellipse var(--c-sz) at calc(100% + var(--c-x)) calc(0px - var(--c-y)), var(--sp-pink-soft) 99.4%, transparent 100%),
+    radial-gradient(ellipse var(--c-sz) at calc(0px - var(--c-x)) calc(100% + var(--c-y)), var(--sp-pink-soft) 99.4%, transparent 100%),
+    radial-gradient(ellipse var(--c-sz) at calc(100% + var(--c-x)) calc(100% + var(--c-y)), var(--sp-pink-soft) 99.4%, transparent 100%);
+  background-repeat: no-repeat;
 }
+@media (max-width: 700px) { [data-bs-theme="spark"] main > .hero-first:first-child { --c-rx: 62vw; --c-ry: 24vh; --c-x: 14vw; --c-y: 9vh; } }
+/* app icon above the headline, as in the reference */
+[data-bs-theme="spark"] main > .hero-first:first-child h1::before {
+  content: ""; display: block; width: 64px; height: 64px; margin: 0 auto 26px; border-radius: 16px;
+  background: radial-gradient(circle at 86% 14%, #fff 0 7px, transparent 7.5px), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Crect x='2' y='2' width='18' height='8' rx='2' fill='%23ff8bf2'/%3E%3Crect x='2' y='12' width='18' height='8' rx='2' fill='%23fff'/%3E%3C/svg%3E") center / 58% no-repeat, var(--sp-ink);
+  box-shadow: 0 8px 22px rgb(120 0 110 / 0.25);
+}
+[data-bs-theme="spark"] main > .hero-first:first-child .hero-note { margin-inline: auto; }
 [data-bs-theme="spark"] main > .hero-first:first-child .hero-grid { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 48px; }
 [data-bs-theme="spark"] main > .hero-first:first-child h1 { max-width: 13ch; margin-inline: auto; }
 [data-bs-theme="spark"] main > .hero-first:first-child .lead { margin-inline: auto; color: var(--sp-ink); max-width: 52ch; font-size: 18px; }
 [data-bs-theme="spark"] main > .hero-first:first-child .ctas, [data-bs-theme="spark"] main > .hero-first:first-child .badges { justify-content: center; }
 [data-bs-theme="spark"] .hero-first { background: transparent; }
 [data-bs-theme="spark"] .badges .astryx-badge { background: #fff; color: var(--sp-ink); border-radius: 999px; padding-inline: 12px; font-weight: 550; }
-[data-bs-theme="spark"] .hero-visual { width: min(100%, 980px); aspect-ratio: auto; height: clamp(220px, 26vw, 340px); background: #fff; border-radius: 20px 20px 0 0; box-shadow: 0 -10px 40px rgb(120 0 110 / 0.18); }
+[data-bs-theme="spark"] .hero-visual { width: min(100%, 1240px); aspect-ratio: 16 / 7.4; height: auto; background: #fff; border: 6px solid rgb(255 255 255 / 0.7); background-clip: padding-box; border-radius: 22px; box-shadow: 0 24px 60px rgb(120 0 110 / 0.22); container-type: inline-size; }
+@media (max-width: 700px) { [data-bs-theme="spark"] .hero-visual { aspect-ratio: 4 / 5.6; } }
+/* Theme 2 shows the employer dashboard instead of the CV/dossier illustration */
+[data-bs-theme="spark"] .hero-visual .cv-grid, [data-bs-theme="spark"] .hero-visual .stack { display: none; }
+[data-bs-theme="spark"] .hv-dash { display: grid; }
 [data-bs-theme="spark"] .cv-grid { inset: 64px 6% auto; grid-template-columns: repeat(10, 1fr); opacity: 1; }
 [data-bs-theme="spark"] .cv-grid span { background: var(--sp-grey); }
 [data-bs-theme="spark"] .hero-visual::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 40px; border-bottom: 1px solid #eee; background: radial-gradient(circle at 20px 20px, #ff6b6b 0 5px, transparent 6px), radial-gradient(circle at 38px 20px, #ffc84a 0 5px, transparent 6px), radial-gradient(circle at 56px 20px, #4cd07d 0 5px, transparent 6px); }

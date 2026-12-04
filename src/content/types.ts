@@ -39,7 +39,10 @@ export interface Cta {
 }
 
 export type Block =
-  | { type: 'hero'; h1: string; lead: string; primary?: Cta; secondary?: Cta; badges?: string[]; search?: { placeholder: string; suggestions: string[] } }
+  | { type: 'hero'; h1: string; lead: string; primary?: Cta; secondary?: Cta; badges?: string[]; search?: { placeholder: string; suggestions: string[] }
+      /** Small line under the buttons. */ note?: string
+      /** Show the hero picture (illustration, or `image` if set). */ visual?: boolean
+      /** Real picture for the hero frame (e.g. dashboard screenshot). Without it, a lightweight illustrated mock is shown. */ image?: { src: string; alt: string } }
   /** Scrolling wordmarks/logos (Spark "Scrolling Logo Carousel"). Use real, permitted logos only. */
   | { type: 'marquee'; label?: string; items: (string | { src: string; alt: string })[] }
   /** Filterable card grid with pills + search (Spark "Smart Filter"). Filters come from item tags. */

@@ -7,24 +7,27 @@
     2  Hero entrance (0:46)  nav pill drops in; headline goes from translucent to solid while rising   → load keyframes with stagger
     3  Heading reveal (1:04) each section headline rises out of a mask as it enters                     → scroll-driven (view timeline), clip-path + translate
     4  Content fade-up       copy, cards and tables lift in as they enter, each on its own timeline     → scroll-driven, natural stagger
-    5  Text fill (0:57)      big statement fills grey → colour, line by line, tied to scroll            → background-clip text + view timeline
+    5  Text fill (0:57)      big statement fills grey → colour in reading order with a soft edge       → inline background-clip text + view timeline
     6  Stacking cards (0:03) tilted colour cards pin and stack while scrolling                          → position: sticky + rotation (no JS)
     7  Arrow swap (1:50)     on hover the arrow disc slides to the other side of the pill               → padding + position transition
     8  Card hover            tiles lift and tint                                                        → transition
     9  FAQ (0:32)            open row fills with colour; height animates                                → colour transition (Astryx animates height)
-   10  Shaping ring (2:20)   gradient border spins around a pill                                        → @property angle + conic gradient
-   11  Hero lens (0:02)      pink hero section curves in at the edges as it scrolls away                → scroll-driven clip-path
+   10  Shaping ring (2:20)   gradient border spins around a pill (hero badges, when a hero has them)   → @property angle + conic gradient
+   11  Hero corners (0:46)   soft-pink corners pinned to the screen shrink on scroll, dark pink fills them; reverse on scroll up → scroll-driven custom property
    12  Scallop rise (1:06)   circle edge under the closing band rises into place                        → scroll-driven translate
    Everything is off under prefers-reduced-motion and without a motion attribute. Scroll-driven effects
    (3, 4, 5, 11, 12) need animation-timeline support (Chrome/Edge 115+, Safari 26+); elsewhere the content
    simply shows, fully visible. */
 
 @property --m-angle { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+@property --m-fillp { syntax: '<percentage>'; inherits: false; initial-value: 0%; }
+@property --m-k { syntax: '<number>'; inherits: true; initial-value: 1; }
 
 [data-bs-motion="spark"] {
   --m-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --m-fill: var(--color-text-accent);
   --m-fill-base: color-mix(in srgb, currentColor 24%, transparent);
+  --m-fill-soft: color-mix(in srgb, var(--m-fill) 45%, var(--m-fill-base));
   --m-card-1: var(--bs-tint);
   --m-card-2: color-mix(in srgb, var(--bs-tint) 60%, #fff);
   --m-card-3: var(--bs-tint);
@@ -34,8 +37,8 @@
   --m-ring: conic-gradient(from var(--m-angle, 0deg), var(--color-accent), var(--bs-tint), var(--color-accent));
 }
 /* themes define their own --m-* on [data-astryx-theme]; make sure motion defaults never override them */
-[data-bs-motion="spark"][data-bs-theme="spark"] { --m-fill: #e84fd6; --m-fill-base: #cfcfcf; --m-card-1: #b9a0ff; --m-card-2: #d9f56f; --m-card-3: #ff8bf2; --m-intro-bg: #ffc8fb; --m-intro-accent: #ff8bf2; --m-intro-ink: #ff8bf2; }
-[data-bs-motion="spark"][data-bs-theme="nod"] { --m-fill: #11603f; --m-fill-base: #c9d6cf; --m-card-1: #dcf26b; --m-card-2: #ffffff; --m-card-3: #f1f9cf; --m-intro-bg: #0b3b2c; --m-intro-accent: #dcf26b; --m-intro-ink: #dcf26b; }
+[data-bs-motion="spark"][data-bs-theme="spark"] { --m-fill: #e84fd6; --m-fill-base: #cfcfcf; --m-fill-soft: #f7b6f0; --m-card-1: #b9a0ff; --m-card-2: #d9f56f; --m-card-3: #ff8bf2; --m-intro-bg: #ffc8fb; --m-intro-accent: #ff8bf2; --m-intro-ink: #ff8bf2; }
+[data-bs-motion="spark"][data-bs-theme="nod"] { --m-fill: #11603f; --m-fill-base: #c9d6cf; --m-fill-soft: #9ec7ae; --m-card-1: #dcf26b; --m-card-2: #ffffff; --m-card-3: #f1f9cf; --m-intro-bg: #0b3b2c; --m-intro-accent: #dcf26b; --m-intro-ink: #dcf26b; }
 
 /* 6 · Stacking cards: layout applies with motion on (sticky is the effect), regardless of reduced motion */
 [data-bs-motion="spark"] .steps { max-width: 820px; }
@@ -82,7 +85,7 @@
   [data-bs-motion="spark"] .hero-first h1 { animation: m-solidify 0.9s var(--m-ease) both; }
   [data-bs-motion="spark"] .hero-first .lead { animation: m-rise 0.8s 0.12s var(--m-ease) both; }
   [data-bs-motion="spark"] .hero-first .ctas { animation: m-rise 0.8s 0.2s var(--m-ease) both; }
-  [data-bs-motion="spark"] .hero-first .badges { animation: m-rise 0.8s 0.28s var(--m-ease) both; }
+  [data-bs-motion="spark"] .hero-first .badges, [data-bs-motion="spark"] .hero-first .hero-note, [data-bs-motion="spark"] .hero-first .ss { animation: m-rise 0.8s 0.28s var(--m-ease) both; }
   [data-bs-motion="spark"] .hero-first .hero-visual { animation: m-rise-far 1s 0.32s var(--m-ease) both; }
   /* wait for the intro when it plays */
   [data-bs-motion="spark"][data-bs-intro] .site-header .bar,
@@ -90,6 +93,8 @@
   [data-bs-motion="spark"][data-bs-intro] .hero-first .lead,
   [data-bs-motion="spark"][data-bs-intro] .hero-first .ctas,
   [data-bs-motion="spark"][data-bs-intro] .hero-first .badges,
+  [data-bs-motion="spark"][data-bs-intro] .hero-first .hero-note,
+  [data-bs-motion="spark"][data-bs-intro] .hero-first .ss,
   [data-bs-motion="spark"][data-bs-intro] .hero-first .hero-visual { animation-delay: 1.15s; }
 
   /* 7 · Arrow swap motion */
@@ -132,15 +137,20 @@
     [data-bs-motion="spark"] .cta-band .ctas {
       animation: m-fade-up linear both; animation-timeline: view(); animation-range: entry 0% cover 22%;
     }
-    /* 5 · Text fill on the big statement (first statement block on a page: the dossier band) */
-    [data-bs-motion="spark"] .band:has(.dossiers) h2 {
+    /* 5 · Text fill on the big statement: reading-order fill (line by line, left to right) with a soft gradient edge.
+       The gradient sits on an inline span; with the default box-decoration-break: slice its background runs across all
+       line fragments as one strip, so moving --m-fillp moves the edge through line 1, then line 2, and so on. */
+    [data-bs-motion="spark"] .band h2.statement { view-timeline: --m-statement block; animation: none; }
+    [data-bs-motion="spark"] .statement .fill-text {
       color: transparent; -webkit-background-clip: text; background-clip: text;
-      background-image: linear-gradient(to bottom, var(--m-fill) 50%, var(--m-fill-base) 50%);
-      background-size: 100% 200%; background-repeat: no-repeat;
-      animation: m-fill linear both; animation-timeline: view(); animation-range: entry 30% cover 55%;
+      background-image: linear-gradient(90deg, var(--m-fill) calc(var(--m-fillp) - 14%), var(--m-fill-soft) var(--m-fillp), var(--m-fill-base) calc(var(--m-fillp) + 10%));
+      animation: m-fill linear both; animation-timeline: --m-statement; animation-range: entry 55% cover 55%;
     }
-    /* 11 · Hero lens: the home hero curves in at the edges as it leaves */
-    [data-bs-motion="spark"] main > .hero-first:first-child { animation: m-lens linear both; animation-timeline: view(); animation-range: exit 0% exit 90%; }
+    /* 11 · Hero corners: pinned to the viewport, shrinking over the first 45vh of scroll (reversible, scroll-linked) */
+    [data-bs-motion="spark"] main > .hero-first:first-child {
+      background-attachment: fixed; /* iOS Safari ignores this: corners then stay at the section corners and still shrink */
+      animation: m-corners linear both; animation-timeline: scroll(root block); animation-range: 0 45vh;
+    }
     /* 12 · Scallop rise under the closing band */
     [data-bs-motion="spark"] .cta-band::after { animation: m-scallop linear both; animation-timeline: view(); animation-range: entry 20% cover 60%; }
   }
@@ -152,7 +162,7 @@
 @keyframes m-rise-far { from { opacity: 0; translate: 0 80px; } to { opacity: 1; translate: 0 0; } }
 @keyframes m-fade-up { from { opacity: 0; translate: 0 36px; } to { opacity: 1; translate: 0 0; } }
 @keyframes m-mask-rise { from { clip-path: inset(0 0 100% 0); translate: 0 0.6em; } to { clip-path: inset(-10% -10% -25% -10%); translate: 0 0; } }
-@keyframes m-fill { from { background-position: 0 100%; } to { background-position: 0 0; } }
-@keyframes m-lens { to { clip-path: inset(0 1.5% 0 1.5% round 0 0 64px 64px); } }
+@keyframes m-fill { from { --m-fillp: 0%; } to { --m-fillp: 114%; } }
+@keyframes m-corners { from { --m-k: 1; } to { --m-k: 0.4; } }
 @keyframes m-scallop { from { translate: 0 100%; } to { translate: 0 0; } }
 @keyframes m-spin { to { --m-angle: 360deg; } }
