@@ -44,7 +44,7 @@ A theme is CSS only: `data-bs-theme` on `<html>` plus a stylesheet in `src/theme
 | Theme 3 | | Placeholder until the reference arrives |
 
 **Spark motion pack** (`motion.css`, 7.5 KB, analysed from the reference video; the file header maps each effect to its timestamp):
-intro overlay (at most every 12 h), hero entrance with nav drop-in, masked heading reveal, content fade-up on scroll, scroll-linked text fill on the big statement, sticky stacking tilted step cards, arrow-disc swap on button hover, card hover lift, FAQ open colour, spinning gradient ring on hero badges, hero "lens" curve on scroll-out, scallop rise.
+intro overlay (at most every 12 h), hero entrance with nav drop-in, masked heading reveal, content fade-up on scroll, scroll-linked text fill on the big statement, sticky stacking tilted step cards, arrow-disc grow/shrink swap on button hover, card hover lift, FAQ open colour, spinning gradient ring on hero badges, hero "lens" curve on scroll-out, scallop rise.
 Built with CSS keyframes, transitions and scroll-driven animations (`animation-timeline: view()`, Chrome/Edge 115+, Safari 26+). Browsers without it show the content fully, unanimated. Everything is off under `prefers-reduced-motion`. No animation library, no scroll listeners; the only JS is a few lines in the existing boot script that flag the intro.
 
 - **Preview:** the floating button (bottom right) switches themes, toggles animations on any theme and replays the intro; `?theme=spark` on any URL makes a shareable preview link.

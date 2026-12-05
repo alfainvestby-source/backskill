@@ -62,10 +62,13 @@
 [data-bs-theme="spark"] .astryx-button { border-radius: 999px; font-weight: 550; }
 [data-bs-theme="spark"] .astryx-button[data-variant="secondary"] { background: #fff; color: var(--sp-ink); box-shadow: inset 0 0 0 1px #e3e3e3; }
 /* Pill + arrow disc, as in the reference: the disc is exactly as tall as the pill, 4px apart, same colour */
-[data-bs-theme="spark"] .cta-pair { --cta-h: 56px; --cta-gap: 4px; gap: var(--cta-gap); }
-[data-bs-theme="spark"] .cta-pair .astryx-button { height: var(--cta-h); padding-inline: 30px; font-size: 17px; font-weight: 550; }
+[data-bs-theme="spark"] .cta-pair { --cta-h: 56px; --cta-gap: 2px; gap: 0; }
+[data-bs-theme="spark"] .cta-pair .astryx-button { position: relative; z-index: 1; height: var(--cta-h); padding-inline: 30px; font-size: 17px; font-weight: 550; }
 [data-bs-theme="spark"] .cta-arrow { display: grid; place-items: center; width: var(--cta-h); height: var(--cta-h); border-radius: 50%; background: var(--sp-ink); color: #fff; flex: none; text-decoration: none; }
-[data-bs-theme="spark"] .cta-arrow svg { transition: rotate .4s cubic-bezier(0.2, 0.7, 0.2, 1); }
+/* Rest: [pill][disc] 2px apart. The left disc waits collapsed behind the pill's left edge (its negative margin cancels its
+   width) and only appears on hover with the motion pack (motion.css §7). Arrow always points ↗. */
+[data-bs-theme="spark"] .cta-arrow-l { margin-right: calc(-1 * var(--cta-h)); scale: 0; transform-origin: right center; }
+[data-bs-theme="spark"] .cta-arrow-r { margin-left: var(--cta-gap); transform-origin: left center; }
 @media (max-width: 600px) { [data-bs-theme="spark"] .cta-pair { --cta-h: 50px; } }
 [data-bs-theme="spark"] .cta-pair[data-variant="secondary"] .cta-arrow { background: #fff; color: var(--sp-ink); box-shadow: inset 0 0 0 1px #e3e3e3; }
 

@@ -9,7 +9,7 @@
     4  Content fade-up       copy, cards and tables lift in as they enter, each on its own timeline     → scroll-driven, natural stagger
     5  Text fill (0:57)      big statement fills grey → colour in reading order with a soft edge       → inline background-clip text + view timeline
     6  Stacking cards (0:03) tilted colour cards pin and stack while scrolling                          → position: sticky + rotation (no JS)
-    7  Arrow swap (1:50)     on hover the arrow disc slides to the other side of the pill               → padding + position transition
+    7  Arrow swap (1:50)     on hover a disc grows on the left while the right one shrinks into the pill → margin + scale transition
     8  Card hover            tiles lift and tint                                                        → transition
     9  FAQ (0:32)            open row fills with colour; height animates                                → colour transition (Astryx animates height)
    10  Shaping ring (2:20)   gradient border spins around a pill (hero badges, when a hero has them)   → @property angle + conic gradient
@@ -58,8 +58,7 @@
 [data-bs-motion="spark"] .steps .astryx-step div:has(> .astryx-step-description) { margin: 0; padding: 0; }
 
 /* 7 · Arrow swap (structure, then motion below) */
-[data-bs-motion="spark"] .cta-pair { position: relative; gap: 0; padding-right: calc(var(--cta-h, 44px) + var(--cta-gap, 4px)); }
-[data-bs-motion="spark"] .cta-pair .cta-arrow { position: absolute; top: 50%; right: 0; translate: 0 -50%; }
+/* Structure lives in the theme (spark.css): [pill][disc], plus a collapsed left disc behind the pill. Motion below. */
 
 /* 1 · Intro overlay */
 [data-bs-motion="spark"][data-bs-intro] .bs-intro {
@@ -97,12 +96,11 @@
   [data-bs-motion="spark"][data-bs-intro] .hero-first .ss,
   [data-bs-motion="spark"][data-bs-intro] .hero-first .hero-visual { animation-delay: 1.15s; }
 
-  /* 7 · Arrow swap motion */
-  [data-bs-motion="spark"] .cta-pair { transition: padding 0.4s var(--m-ease); }
-  [data-bs-motion="spark"] .cta-pair .cta-arrow { transition: right 0.4s var(--m-ease); }
-  [data-bs-motion="spark"] .cta-pair:hover, [data-bs-motion="spark"] .cta-pair:focus-within { padding-right: 0; padding-left: calc(var(--cta-h, 44px) + var(--cta-gap, 4px)); }
-  [data-bs-motion="spark"] .cta-pair:hover .cta-arrow, [data-bs-motion="spark"] .cta-pair:focus-within .cta-arrow { right: calc(100% - var(--cta-h, 44px)); }
-  [data-bs-motion="spark"] .cta-pair:hover .cta-arrow svg, [data-bs-motion="spark"] .cta-pair:focus-within .cta-arrow svg { rotate: 45deg; }
+  /* 7 · Arrow swap motion: the left disc grows out from behind the pill while the right one shrinks into it,
+     so the pill slides right by one disc. Reverses on leave. */
+  [data-bs-motion="spark"] .cta-pair .cta-arrow { transition: margin 0.32s var(--m-ease), scale 0.32s var(--m-ease); }
+  [data-bs-motion="spark"] .cta-pair:hover .cta-arrow-l, [data-bs-motion="spark"] .cta-pair:focus-within .cta-arrow-l { margin-right: var(--cta-gap, 2px); scale: 1; }
+  [data-bs-motion="spark"] .cta-pair:hover .cta-arrow-r, [data-bs-motion="spark"] .cta-pair:focus-within .cta-arrow-r { margin-left: calc(-1 * var(--cta-h, 44px)); scale: 0; }
 
   /* 8 · Card hover */
   [data-bs-motion="spark"] .card { transition: transform 0.35s var(--m-ease), background-color 0.35s; }

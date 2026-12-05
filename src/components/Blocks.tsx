@@ -28,12 +28,17 @@ export function Blocks({ blocks, locale }: { blocks: Block[]; locale: LocaleConf
 
 function CtaButton({ cta, locale, variant, T }: { cta: Cta; locale: LocaleConfig; variant: 'primary' | 'secondary'; T: (s: string) => string }) {
   const href = cta.to.startsWith('http') ? cta.to : hrefFor(cta.to, locale).href
-  // Pill + arrow disc (Theme 2). Both halves link to the same place, so clicking either works; the disc is a duplicate
-  // link hidden from assistive tech and the tab order (one tab stop, one announced link). Hidden in themes without the disc.
+  // Pill + arrow disc (Theme 2). Every part links to the same place, so clicking anywhere works; the discs are duplicate
+  // links hidden from assistive tech and the tab order (one tab stop, one announced link). Two discs: on hover the left
+  // one grows out from behind the pill while the right one shrinks into it (motion.css §7). Hidden in themes without discs.
+  const disc = (side: 'l' | 'r') => (
+    <AppLink className={`cta-arrow cta-arrow-${side}`} href={href} tabIndex={-1} aria-hidden="true"><ArrowUpRight size={22} strokeWidth={1.75} /></AppLink>
+  )
   return (
     <span className="cta-pair" data-variant={variant}>
+      {disc('l')}
       <Button label={T(cta.label)} variant={variant} size="lg" href={href} as={AppLink} />
-      <AppLink className="cta-arrow" href={href} tabIndex={-1} aria-hidden="true"><ArrowUpRight size={22} strokeWidth={1.75} /></AppLink>
+      {disc('r')}
     </span>
   )
 }
